@@ -1,28 +1,21 @@
 import React from 'react';
-import Navbar from './components/Navbar';
-import Hero from './sections/Hero';
-import About from './sections/About';
-import Skills from './sections/Skills';
-import Projects from './sections/Projects';
-import Contact from './sections/Contact';
-import Footer from './components/Footer';
-import GradualBlur from './components/GradualBlur';
+import LeftSidebar from './components/LeftSidebar';
+import RightSidebar from './components/RightSidebar';
+import BookEngine from './components/BookEngine';
 
 function App() {
   return (
-    <div className="bg-bg-primary min-h-screen selection:bg-blue-500/30">
-      <Navbar />
+    <div className="h-screen max-h-screen w-screen overflow-hidden selection:bg-amber-600/30 selection:text-amber-900 dark:selection:text-amber-200 flex flex-row items-stretch justify-between relative bg-[#1c150e]">
+      {/* Left Sidebar (Chapters & Navigation) */}
+      <LeftSidebar />
 
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Contact />
-        <GradualBlur preset="page-footer" strength={2} opacity={0.5} />
+      {/* Center Scholar Stage (Antique Book Engine) */}
+      <main className="flex-1 min-w-0 h-full flex flex-col justify-center items-center overflow-hidden relative">
+        <BookEngine />
       </main>
 
-      <Footer />
+      {/* Right Sidebar (Resume & Guild Social Connections) */}
+      <RightSidebar />
     </div>
   );
 }

@@ -1,72 +1,77 @@
 import React from 'react';
-import { Github, Linkedin, Instagram, MessageCircle, Mail } from 'lucide-react';
-import { useTheme } from '../lib/ThemeContext';
+import { Github, Linkedin, Instagram, MessageCircle, Mail, Code2 } from 'lucide-react';
+import { useBook } from '../lib/BookContext';
 
 const Footer = () => {
     const year = new Date().getFullYear();
-    const { theme } = useTheme();
+    const { goToSpread, isCoverOpen } = useBook();
+
+    if (!isCoverOpen) return null;
 
     const socialLinks = [
         {
             name: 'GitHub',
             url: 'https://github.com/anigawade45',
-            icon: <Github size={20} />,
-            color: theme === 'dark' ? '#F8FAFC' : '#0F172A'
+            icon: <Github size={16} />
         },
         {
             name: 'LinkedIn',
             url: 'https://www.linkedin.com/in/aniket-gawade-5095b52b2/',
-            icon: <Linkedin size={20} />,
-            color: '#0077B5'
+            icon: <Linkedin size={16} />
+        },
+        {
+            name: 'LeetCode',
+            url: 'https://leetcode.com/u/anigawade45/',
+            icon: <Code2 size={16} />
         },
         {
             name: 'Instagram',
             url: 'https://www.instagram.com/ani_gawade_45/',
-            icon: <Instagram size={20} />,
-            color: '#E4405F'
+            icon: <Instagram size={16} />
         },
         {
             name: 'WhatsApp',
             url: 'https://wa.me/918830837435',
-            icon: <MessageCircle size={20} />,
-            color: '#25D366'
+            icon: <MessageCircle size={16} />
         },
         {
             name: 'Email',
             url: 'mailto:anigawade05@gmail.com',
-            icon: <Mail size={20} />,
-            color: theme === 'dark' ? '#3B82F6' : '#2563EB'
+            icon: <Mail size={16} />
         }
     ];
 
     return (
-        <footer className="w-full border-t border-border-divider py-10 relative bg-bg-primary transition-colors duration-300">
-            <div className="container mx-auto max-w-[1400px] px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-8">
-
-                {/* Left: Copyright */}
-                <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-text-secondary text-[13px] font-medium tracking-tight order-2 md:order-1">
-                    <p>© {year} Aniket Gawade</p>
-                    <span className="hidden md:block w-1 h-1 rounded-full bg-border-divider" />
-                    <p className="opacity-70 uppercase tracking-widest text-[10px] font-bold">Software Development Engineer</p>
+        <footer className="w-full py-8 relative border-t border-parchment-border/40 mt-8 bg-leather-shell/40 dark:bg-black/40">
+            <div className="max-w-[1380px] mx-auto px-4 sm:px-6 md:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                
+                {/* Colophon Inscription */}
+                <div className="space-y-1">
+                    <button
+                        onClick={() => goToSpread(0)}
+                        className="flex items-center justify-center md:justify-start gap-2 font-cinzel text-sm font-bold text-ink-primary hover:text-gold-foil transition-colors cursor-pointer"
+                        title="Return to Prologue (Frontispiece)"
+                    >
+                        <span className="wax-seal w-6 h-6 rounded-full text-[10px] text-white">AG</span>
+                        <span>Ex Libris Aniket Gawade • Anno {year}</span>
+                    </button>
+                    <p className="font-serif italic text-xs text-ink-faded">
+                        Handcrafted with React, Vite & Antique Grimoire Aesthetics.
+                    </p>
                 </div>
 
-                {/* Right: Social Icons Only */}
-                <div className="flex items-center justify-center gap-4 order-1 md:order-2">
+                {/* Social Guild Seals */}
+                <div className="flex items-center justify-center gap-2.5">
                     {socialLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group p-3 rounded-2xl skeuo-btn transition-all duration-300 hover:-translate-y-1 hover:scale-105"
+                            className="p-2.5 rounded-xl parchment-card border border-parchment-border/80 text-ink-primary hover:text-gold-foil hover:border-gold-foil transition-all shadow-sm hover:scale-105"
                             title={link.name}
                         >
-                            <span
-                                className="transition-all duration-300 group-hover:scale-110 block"
-                                style={{ color: link.color }}
-                            >
-                                {link.icon}
-                            </span>
+                            {link.icon}
                         </a>
                     ))}
                 </div>

@@ -1,316 +1,181 @@
-import React, { useRef, useEffect, useState } from 'react';
-import { Container, Typography, Button, Box } from '@mui/material';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import Lenis from 'lenis';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import TextType from '../components/TextType';
+import { useBook } from '../lib/BookContext';
+import { ArrowRight, Mail } from 'lucide-react';
 
-import TextType from '@/components/TextType';
-import TiltedCard from '@/components/TiltedCard';
-import PixelTransition from '@/components/PixelTransition';
-import VariableProximity from '@/components/VariableProximity';
-import { useTheme } from '@/lib/ThemeContext';
-import GradualBlur from '@/components/GradualBlur';
+import Profile1 from '../assets/Profile1.jpeg';
+import Profile2 from '../assets/Profile2.jpeg';
 
-import Profile1 from '@/assets/Profile1.jpeg';
-import Profile2 from '@/assets/Profile2.jpeg';
-
-// Register GSAP plugins
-gsap.registerPlugin(ScrollTrigger);
-
-const Hero = () => {
-    const sectionRef = useRef(null);
-    const proximityContainerRef = useRef(null);
-    const imageRef = useRef(null);
-    const [isMobile, setIsMobile] = useState(false);
-    const { theme } = useTheme();
-
-    // Check for mobile on mount and resize
-    useEffect(() => {
-        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
-    }, []);
-
-    // Initialize Smooth Scrolling (Lenis)
-    useEffect(() => {
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
-        });
-
-        function raf(time) {
-            lenis.raf(time);
-            ScrollTrigger.update(); // 🔒 CRITICAL
-            requestAnimationFrame(raf);
-        }
-
-        requestAnimationFrame(raf);
-
-        return () => {
-            lenis.destroy();
-        };
-    }, []);
-
-    useGSAP(() => {
-        // Entrance Animations
-        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-        tl.from(".hero-badge", {
-            y: 40,
-            opacity: 0,
-            duration: 1,
-            delay: 0.5
-        })
-            .from(".hero-typing-container", {
-                y: 30,
-                opacity: 0,
-                duration: 1
-            }, "-=0.6")
-            .from(".hero-description", {
-                y: 30,
-                opacity: 0,
-                duration: 1
-            }, "-=0.7")
-            .from(".hero-buttons", {
-                y: 30,
-                opacity: 0,
-                duration: 1
-            }, "-=0.8")
-            .from(".hero-stats", {
-                y: 20,
-                opacity: 0,
-                duration: 1
-            }, "-=0.8")
-            .from(".hero-image-wrapper", {
-                scale: 0.8,
-                opacity: 0,
-                duration: 1.5,
-                ease: "expo.out"
-            }, "-=1.2");
-
-        // Subtle parallax on scroll
-        gsap.to(".hero-text-block", {
-            scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "top top",
-                end: "bottom top",
-                scrub: true
-            },
-            y: 100,
-            opacity: 0.3
-        });
-
-        gsap.to(".hero-bg-glow", {
-            scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "top top",
-                end: "bottom top",
-                scrub: true
-            },
-            y: -50,
-            scale: 1.1
-        });
-    }, { scope: sectionRef });
+export const HeroLeft = () => {
+    const [currentImage, setCurrentImage] = useState(0);
+    const images = [Profile1, Profile2];
 
     return (
-        <section
-            id="home"
-            ref={sectionRef}
-            className="min-h-screen flex items-center pt-20 lg:pt-[72px] relative overflow-hidden"
-        >
-            {/* Parallax Background Layer (0.2x speed) */}
-            <div className="hero-bg-glow absolute inset-0 pointer-events-none z-0 opacity-40">
-                <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-accent-blue/20 blur-[150px] rounded-full" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-600/10 blur-[120px] rounded-full" />
+        <div className="flex flex-col items-center justify-between h-full text-center py-1 sm:py-2">
+            
+            {/* 1. Portrait Centerpiece */}
+            <div className="my-auto flex flex-col items-center">
+                <div className="relative group max-w-[185px] sm:max-w-[210px] md:max-w-[225px] w-full mx-auto">
+                    <div className="p-1 sm:p-1.5 rounded-xl border border-[#9B7B3C]/40 shadow-md relative overflow-hidden bg-[#9B7B3C]/5">
+                        
+                        {/* Thin Gold Corner Filigrees */}
+                        <div className="absolute top-1 left-1 w-2.5 h-2.5 border-t border-l border-[#9B7B3C] z-20 pointer-events-none" />
+                        <div className="absolute top-1 right-1 w-2.5 h-2.5 border-t border-r border-[#9B7B3C] z-20 pointer-events-none" />
+                        <div className="absolute bottom-1 left-1 w-2.5 h-2.5 border-b border-l border-[#9B7B3C] z-20 pointer-events-none" />
+                        <div className="absolute bottom-1 right-1 w-2.5 h-2.5 border-b border-r border-[#9B7B3C] z-20 pointer-events-none" />
+
+                        {/* Image Plate with Gentle Vignette */}
+                        <div 
+                            className="relative aspect-[4/5] rounded-lg overflow-hidden cursor-pointer group border border-[#9B7B3C]/20"
+                            onClick={() => setCurrentImage((prev) => (prev + 1) % images.length)}
+                            title="Click to alternate portrait"
+                        >
+                            <AnimatePresence mode="wait">
+                                <motion.img
+                                    key={currentImage}
+                                    src={images[currentImage]}
+                                    alt="Aniket Gawade - Software Development Engineer"
+                                    initial={{ opacity: 0, scale: 1.03 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    exit={{ opacity: 0, scale: 0.97 }}
+                                    transition={{ duration: 0.4 }}
+                                    className="w-full h-full object-cover sepia-[0.08] contrast-[1.04] group-hover:scale-105 transition-transform duration-500"
+                                />
+                            </AnimatePresence>
+
+                            {/* Soft Natural Vignette */}
+                            <div className="absolute inset-0 bg-radial from-transparent via-transparent to-black/25 pointer-events-none" />
+                            
+                            {/* Hover Alternate Tag */}
+                            <div className="absolute top-2 right-2 bg-[#30251B]/90 px-2 py-0.5 rounded text-[8.5px] font-cinzel text-[#F2E7CF] opacity-0 group-hover:opacity-100 transition-opacity">
+                                Flip Photo
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Status Label (Cleanly Below Portrait, No Overlap) */}
+                <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#9B7B3C]/35 bg-[#9B7B3C]/10 font-cinzel text-[9px] font-bold text-[#30251B] tracking-wider uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                    <span>Open to Roles</span>
+                </div>
             </div>
 
-            <Container maxWidth="xl" className="relative z-10" sx={{ px: { xs: 4, sm: 6, md: 10 } }}>
-                <div className="grid lg:grid-cols-[1.1fr_0.9fr] grid-cols-1 gap-10 lg:gap-12 items-start w-full py-10 lg:py-0">
-
-                    {/* LEFT CONTENT */}
-                    <div className="hero-text-block flex flex-col gap-6 lg:gap-8 lg:items-start items-center lg:text-left text-center will-change-transform">
-
-                        {/* Badge */}
-                        <div className="hero-badge flex items-center gap-3 skeuo-inner px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-text-secondary backdrop-blur-md relative group overflow-hidden transition-all duration-300 hover:scale-105">
-                            <span className="relative flex h-2.5 w-2.5">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-500 shadow-[0_0_10px_#3B82F6]"></span>
-                            </span>
-                            <span className="relative">
-                                Hi 👋, I'm <span className="text-text-primary font-black tracking-tight transition-colors">Aniket</span>
-                            </span>
-                        </div>
-
-                        {/* Heading Cluster */}
-                        <div className="flex flex-col gap-1 items-center lg:items-start w-full">
-                            <Box
-                                className="hero-typing-container"
-                                sx={{
-                                    height: { xs: '1.2em', sm: '1.4em' },
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    lineHeight: 1,
-                                    width: '100%',
-                                    justifyContent: { xs: 'center', lg: 'flex-start' },
-                                    overflow: 'visible'
-                                }}
-                            >
-                                <Typography
-                                    component="div"
-                                    sx={{
-                                        fontSize: 'clamp(24px, 5vw, 48px)',
-                                        fontWeight: 800,
-                                        color: 'var(--text-primary)',
-                                        transition: 'color 0.3s ease'
-                                    }}
-                                >
-                                    <TextType
-                                        className='whitespace-nowrap'
-                                        text={[
-                                            'Full Stack Developer',
-                                            'SDE',
-                                            'UI/UX Designer',
-                                            'MERN Expert'
-                                        ]}
-                                        typingSpeed={70}
-                                        deletingSpeed={40}
-                                        loop
-                                    />
-                                </Typography>
-                            </Box>
-                        </div>
-
-                        <div
-                            ref={proximityContainerRef}
-                            className="hero-description text-base sm:text-xl text-text-secondary max-w-[600px] leading-relaxed will-change-transform transition-colors"
-                        >
-                            <VariableProximity
-                                label="Crafting high-performance, visually stunning web experiences with modern technology and precision engineering."
-                                fromFontVariationSettings="'wght' 400, 'opsz' 9"
-                                toFontVariationSettings="'wght' 1000, 'opsz' 40"
-                                containerRef={proximityContainerRef}
-                                radius={100}
-                                falloff="linear"
-                                highlightWords={['web', 'experiences']}
-                            />
-                        </div>
-
-                        {/* Buttons */}
-                        <div className="hero-buttons flex flex-col sm:flex-row gap-4 sm:gap-6 w-full sm:w-auto mt-2">
-                            <a
-                                href="#projects"
-                                className="skeuo-accent px-6 py-3 md:px-8 md:py-3.5 rounded-full font-extrabold text-[0.9rem] md:text-[1.05rem] transition-all flex items-center justify-center text-center hover:scale-105 active:scale-95"
-                            >
-                                View Projects
-                            </a>
-
-                            <a
-                                href="#contact"
-                                className="skeuo-btn px-6 py-3 md:px-8 md:py-3.5 rounded-full font-bold text-text-primary text-[0.9rem] md:text-[1rem] transition-all flex items-center justify-center text-center hover:scale-105 active:scale-95"
-                            >
-                                Get in Touch
-                            </a>
-                        </div>
-
-                        {/* Stats */}
-                        <div className="hero-stats flex gap-8 sm:gap-12 mt-6 p-1 skeuo-card rounded-2xl w-fit px-8 py-4 transition-colors">
-                            <div>
-                                <h4 className="text-2xl font-black text-text-primary transition-colors skeuo-text">1</h4>
-                                <p className="text-[10px] text-text-secondary font-bold tracking-[2px] uppercase opacity-60">Year Exp.</p>
-                            </div>
-                            <div className="w-[2px] rounded h-10 skeuo-inner self-center" />
-                            <div>
-                                <h4 className="text-2xl font-black text-text-primary transition-colors skeuo-text">5+</h4>
-                                <p className="text-[10px] text-text-secondary font-bold tracking-[2px] uppercase opacity-60">Projects</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* RIGHT IMAGE */}
-                    <div className="hero-image-container relative w-full flex justify-center lg:justify-end items-center mt-12 lg:mt-0">
-                        <div ref={imageRef} className="hero-image-wrapper relative will-change-transform">
-                            {/* Decorative Glow */}
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-accent-blue/20 blur-[100px] rounded-full -z-10" />
-
-                            <div className="relative group w-full max-w-[420px] mx-auto lg:mx-0">
-                                <AnimatePresence mode="wait">
-                                    {isMobile ? (
-                                        <motion.div
-                                            key="mobile-image"
-                                            initial={{ opacity: 0, scale: 0.95 }}
-                                            animate={{ opacity: 1, scale: 1 }}
-                                            className="relative aspect-[4/5] w-full rounded-[32px] overflow-hidden skeuo-card"
-                                        >
-                                            <img
-                                                src={Profile1}
-                                                alt="Aniket - SDE"
-                                                className="w-full h-full object-cover"
-                                            />
-                                            <div className="absolute bottom-6 left-6 right-6">
-                                                <div className="bg-black/60 backdrop-blur-md border border-white/10 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest text-white shadow-xl w-fit mx-auto text-center">
-                                                    Open to Opportunities
-                                                </div>
-                                            </div>
-                                        </motion.div>
-                                    ) : (
-                                        <TiltedCard
-                                            key="desktop-image"
-                                            altText="Aniket - SDE"
-                                            captionText="Aniket - MERN Expert"
-                                            containerHeight="500px"
-                                            containerWidth="100%"
-                                            imageHeight="500px"
-                                            imageWidth="420px"
-                                            rotateAmplitude={12}
-                                            scaleOnHover={1.05}
-                                            showMobileWarning={false}
-                                            showTooltip={true}
-                                            displayOverlayContent={true}
-                                            overlayContent={
-                                                <div className="skeuo-inner px-5 py-2.5 rounded-full text-xs font-bold text-text-primary">
-                                                    Open to Opportunities
-                                                </div>
-                                            }
-                                        >
-                                            <PixelTransition
-                                                firstContent={
-                                                    <img
-                                                        src={Profile1}
-                                                        alt="Aniket - Profile 1"
-                                                        className="w-full h-full object-cover"
-                                                    />
-                                                }
-                                                secondContent={
-                                                    <img
-                                                        src={Profile2}
-                                                        alt="Aniket - Profile 2"
-                                                        className="w-full h-full object-cover"
-                                                    />
-                                                }
-                                                gridSize={12}
-                                                animationStepDuration={0.4}
-                                                pixelColor="var(--bg-primary)"
-                                                className="w-full h-full rounded-[15px] skeuo-card"
-                                                aspectRatio="120%"
-                                            />
-                                        </TiltedCard>
-                                    )}
-                                </AnimatePresence>
-                            </div>
-                        </div>
-                    </div>
-
+            {/* 2. Formal Manuscript Inscription */}
+            <div className="pt-2 pb-1 max-w-[300px] space-y-1">
+                <h2 className="font-cinzel text-lg sm:text-xl font-black text-[#30251B] tracking-wider">
+                    ANIKET GAWADE
+                </h2>
+                <p className="font-serif italic text-xs sm:text-[13px] text-[#806846]">
+                    Full-Stack Developer · CSE Student
+                </p>
+                <div className="text-[10px] text-[#9B7B3C] my-0.5">
+                    ✦
                 </div>
-            </Container>
+                <p className="font-serif text-[11px] sm:text-xs text-[#806846]">
+                    D. Y. Patil College of Engineering & Tech
+                </p>
+            </div>
 
-            {/* Section Transition Blur */}
-            <GradualBlur preset="bottom" height="8rem" strength={3} opacity={0.6} />
-        </section>
+        </div>
     );
 };
 
-export default Hero;
+export const HeroRight = () => {
+    const { goToSpread } = useBook();
+
+    return (
+        <div className="flex flex-col justify-between h-full py-1 sm:py-2 space-y-3">
+            
+            {/* 1. Header Overline & Title */}
+            <div>
+                <span className="font-cinzel text-[10px] sm:text-[11px] font-bold tracking-[3px] text-[#9B7B3C] uppercase block mb-1">
+                    ✧ CHAPTER ZERO
+                </span>
+                
+                <h1 className="font-cinzel text-2xl sm:text-3xl lg:text-[2.1rem] font-black text-[#30251B] leading-[1.15] tracking-tight">
+                    Engineering with <br />
+                    <span className="text-[#9B7B3C] font-cinzel-dec">Purpose.</span>
+                </h1>
+
+                {/* Subtitle / Typewriter */}
+                <div className="mt-1 font-serif italic text-xs sm:text-sm text-[#806846] flex items-center gap-1.5 min-h-[1.4em]">
+                    <span className="text-[#9B7B3C] not-italic">▸</span>
+                    <TextType
+                        text={[
+                            'Full-Stack Developer · Problem Solver',
+                            'MERN & Next.js Architect',
+                            '700+ LeetCode Problem Solver',
+                            'High-Performance System Engineer'
+                        ]}
+                        typingSpeed={55}
+                        deletingSpeed={30}
+                        loop
+                        className="font-semibold text-[#30251B] not-italic"
+                    />
+                </div>
+            </div>
+
+            {/* 2. Body Paragraph (Editorial Serif) */}
+            <div className="font-serif text-xs sm:text-[13.5px] text-[#30251B] leading-relaxed">
+                <span className="illuminated-cap">C</span>
+                <span>
+                    omputer Science student graduating in 2027 (8.8 CGPA), building full-stack applications and exploring algorithms, software architecture, and efficient systems. Dedicated to crafting elegant digital products with clean engineering principles.
+                </span>
+            </div>
+
+            {/* 3. Editorial Achievement Metric Cards */}
+            <div className="grid grid-cols-3 gap-2 py-0.5">
+                <div className="p-2 rounded-lg text-center border border-[#9B7B3C]/35 bg-[#ede0c8]/40">
+                    <span className="block font-cinzel text-lg sm:text-xl font-black text-[#30251B]">
+                        700+
+                    </span>
+                    <span className="font-cinzel text-[8.5px] sm:text-[9.5px] text-[#806846] uppercase tracking-wider font-bold block">
+                        PROBLEMS
+                    </span>
+                </div>
+
+                <div className="p-2 rounded-lg text-center border border-[#9B7B3C]/35 bg-[#ede0c8]/40">
+                    <span className="block font-cinzel text-lg sm:text-xl font-black text-[#30251B]">
+                        8.8
+                    </span>
+                    <span className="font-cinzel text-[8.5px] sm:text-[9.5px] text-[#806846] uppercase tracking-wider font-bold block">
+                        CGPA
+                    </span>
+                </div>
+
+                <div className="p-2 rounded-lg text-center border border-[#9B7B3C]/35 bg-[#ede0c8]/40">
+                    <span className="block font-cinzel text-lg sm:text-xl font-black text-[#30251B]">
+                        Top 15
+                    </span>
+                    <span className="font-cinzel text-[8.5px] sm:text-[9.5px] text-[#806846] uppercase tracking-wider font-bold block">
+                        HACKATHON
+                    </span>
+                </div>
+            </div>
+
+            {/* 4. Action Buttons (Primary Oxblood + Secondary Parchment) */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                <button
+                    onClick={() => goToSpread(3)}
+                    className="wax-seal px-5 sm:px-6 py-2 rounded-full text-white font-cinzel text-xs font-bold tracking-wider flex items-center gap-1.5 shadow-md hover:scale-105 transition-all cursor-pointer bg-[#74241D] border border-[#5c1a14]"
+                >
+                    <span>EXPLORE PORTFOLIO</span>
+                    <ArrowRight size={13} />
+                </button>
+
+                <button
+                    onClick={() => goToSpread(4)}
+                    className="px-4 sm:px-5 py-2 rounded-full text-[#30251B] hover:text-[#9B7B3C] font-cinzel text-xs font-bold tracking-wider border border-[#9B7B3C]/60 bg-transparent hover:bg-[#9B7B3C]/10 transition-all flex items-center gap-1.5 cursor-pointer"
+                >
+                    <Mail size={13} className="text-[#9B7B3C]" />
+                    <span>CONTACT ME</span>
+                </button>
+            </div>
+
+        </div>
+    );
+};
+
+export default HeroLeft;

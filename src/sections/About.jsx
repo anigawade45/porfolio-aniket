@@ -1,157 +1,160 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { User, MapPin, Briefcase, GraduationCap, Download, CheckCircle2 } from 'lucide-react';
-import { useTheme } from '../lib/ThemeContext';
-import ResumePDF from '../assets/Aniket_Resume.pdf';
+import { User, MapPin, Briefcase, GraduationCap, CheckCircle2, Award, Trophy, Scroll } from 'lucide-react';
+import BookSpread from '../components/BookSpread';
 
-const About = () => {
-    const { theme } = useTheme();
-
+export const AboutLeft = () => {
     return (
-        <section id="about" className="pt-24 md:pt-40 pb-12 md:pb-20 relative overflow-hidden">
-            {/* Subtle background glow */}
-            <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/5 blur-[120px] rounded-full pointer-events-none" />
+        <div className="space-y-3 sm:space-y-3.5">
+            <div>
+                <span className="text-gold-foil font-cinzel font-bold text-[10px] sm:text-xs tracking-[2.5px] uppercase block mb-0.5">
+                    Chapter I • Education & Background
+                </span>
+                <h2 className="font-cinzel text-xl sm:text-2xl lg:text-3xl font-black text-ink-primary leading-tight">
+                    About My <br />
+                    <span className="gold-foil-text font-cinzel-dec">Journey.</span>
+                </h2>
+            </div>
 
-            <div className="container mx-auto max-w-[1400px] px-6 md:px-12 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+            <div className="space-y-2 font-serif text-xs sm:text-[13px] text-ink-secondary leading-relaxed">
+                <p>
+                    I am a <strong className="text-ink-primary font-bold">B.Tech Computer Science and Engineering Student</strong> (Class of 2027 • <span className="text-gold-foil font-bold">8.8 / 10 CGPA</span>) at <strong className="text-ink-primary font-bold">D. Y. Patil College of Engineering and Technology, Kolhapur</strong>. I have built a solid foundation in Java, C++, Data Structures & Algorithms, Object-Oriented Programming, and Database Systems.
+                </p>
+                <p>
+                    With <strong className="text-ink-primary font-bold">700+ algorithmic problems solved</strong> across LeetCode and competitive programming platforms, I build robust full-stack applications using <span className="text-ink-primary font-bold underline decoration-gold-foil/50">React, Next.js, Node.js, Express, MongoDB, & PostgreSQL</span>.
+                </p>
+            </div>
 
-                    {/* LEFT COLUMN: Text Content (60%) */}
-                    <div className="lg:col-span-7">
-                        <motion.div
-                            initial={{ opacity: 0, x: -30 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                        >
-                            <span className="text-blue-500 font-black tracking-[6px] text-xs uppercase mb-4 block">
-                                ABOUT ME
-                            </span>
-                            <h2 className="text-text-primary font-black text-5xl md:text-7xl tracking-tighter leading-[0.9] mb-8 transition-colors">
-                                Building reliable <br />
-                                <span className="text-gradient">web experiences.</span>
-                            </h2>
-
-                            <div className="space-y-6 text-text-secondary text-lg leading-relaxed max-w-2xl transition-colors">
-                                <p>
-                                    I’m a <span className="text-text-primary font-bold border-b border-text-primary/30 pb-0.5 transition-colors">Full Stack Developer</span> with hands-on experience building scalable, production-grade web applications using the <span className="text-blue-500 dark:text-blue-400 font-bold border-b border-blue-500/30 dark:border-blue-400/30 pb-0.5 transition-colors">MERN stack</span> and <span className="text-blue-500 dark:text-blue-400 font-bold border-b border-blue-500/30 dark:border-blue-400/30 pb-0.5 transition-colors">Next.js</span>. I specialize in designing efficient RESTful APIs, implementing secure authentication systems, and optimizing performance to enhance user engagement.
-                                </p>
-                                <p>
-                                    I focus on writing <span className="text-text-primary font-bold transition-colors">clean, maintainable code</span> and taking projects from concept to deployment. I’m passionate about solving real-world problems through precision engineering and intuitive design.
-                                </p>
-
-                                <div className="pt-4">
-                                    <h4 className="text-text-primary font-bold text-sm uppercase tracking-[3px] mb-4 transition-colors">Currently working on:</h4>
-                                    <ul className="space-y-3">
-                                        {[
-                                            "Full-stack applications using React and Node.js",
-                                            "Authentication systems and interactive dashboards",
-                                            "Improving UI performance and motion design"
-                                        ].map((item, i) => (
-                                            <li key={i} className="flex items-center gap-3 text-sm md:text-base font-medium">
-                                                <div className="p-0.5 rounded-full skeuo-card">
-                                                    <CheckCircle2 className="text-blue-500 w-4 h-4 md:w-5 md:h-5 flex-shrink-0 skeuo-icon" />
-                                                </div>
-                                                <span className="text-text-secondary transition-colors">{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-
-                                <div className="pt-8">
-                                    <motion.a
-                                        href={ResumePDF}
-                                        download="Aniket_Gawade_Resume.pdf"
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="flex items-center gap-3 px-8 md:px-10 py-3 md:py-4 skeuo-accent font-black rounded-full transition-all duration-300 w-fit text-sm md:text-base"
-                                    >
-                                        <Download size={20} />
-                                        <span>Download Resume</span>
-                                    </motion.a>
-                                </div>
-                            </div>
-                        </motion.div>
+            {/* AI Pathshaala Internship Plate */}
+            <div className="parchment-card p-3 sm:p-3.5 rounded-xl border border-parchment-border/80 relative overflow-hidden space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1 border-b border-parchment-border/60 pb-1.5">
+                    <div>
+                        <span className="font-cinzel text-[8.5px] uppercase tracking-widest text-gold-foil font-bold block">
+                            Internship Experience
+                        </span>
+                        <h3 className="font-cinzel text-xs sm:text-sm font-black text-ink-primary">
+                            Web Development Intern
+                        </h3>
+                        <p className="font-serif italic text-[11px] text-ink-secondary">AI Pathshaala • Remote</p>
                     </div>
+                    <span className="px-2 py-0.5 rounded-full bg-parchment-sheet border border-parchment-border font-cinzel text-[9.5px] font-bold text-ink-primary">
+                        June 2025 – Aug 2025
+                    </span>
+                </div>
 
-                    {/* RIGHT COLUMN: Visual Highlight Card (40%) */}
-                    <div className="lg:col-span-5 w-full">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6 }}
-                            className="rounded-[32px] p-8 md:p-10 relative group transition-all duration-500 skeuo-card"
-                        >
-                            {/* Decorative Corner Icon */}
-                            <div className="absolute top-8 right-10 text-text-primary/5 group-hover:text-blue-500/20 transition-colors pointer-events-none">
-                                <User size={120} />
-                            </div>
+                <ul className="space-y-1.5 font-serif text-xs text-ink-secondary">
+                    {[
+                        "Engineered responsive full-stack features using React.js and Node.js in Agile sprints.",
+                        "Implemented secure JWT-based authentication, protected routing, and reusable UI components.",
+                        "Developed and optimized RESTful APIs and database queries across production environments."
+                    ].map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-1.5">
+                            <CheckCircle2 size={12} className="text-gold-foil shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    );
+};
 
-                            <div className="relative z-10">
-                                <h3 className="text-text-primary font-black text-3xl tracking-tight mb-8 transition-colors">Quick Facts</h3>
-
-                                <div className="space-y-8">
-                                    {[
-                                        { icon: <User className="text-blue-500 dark:text-blue-400" />, label: "Name", value: "Aniket Gawade" },
-                                        { icon: <Briefcase className="text-blue-500 dark:text-blue-400" />, label: "Role", value: "Full Stack Developer" },
-                                        { icon: <MapPin className="text-blue-500 dark:text-blue-400" />, label: "Location", value: "Sawantwadi, MH, India 🇮🇳" },
-                                        { icon: <GraduationCap className="text-blue-500 dark:text-blue-400" />, label: "Education", value: "B.Tech in CS (2023-27)" },
-                                    ].map((fact, i) => (
-                                        <div key={i} className="flex items-start gap-5">
-                                            <div className="p-3 rounded-2xl transition-all duration-500 skeuo-inner hover:scale-105 cursor-default">
-                                                {fact.icon}
-                                            </div>
-                                            <div>
-                                                <p className="text-text-secondary text-[10px] uppercase tracking-[4px] font-black mb-1 transition-colors opacity-50">{fact.label}</p>
-                                                <p className="text-text-primary font-bold text-lg leading-tight tracking-tight transition-colors">{fact.value}</p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <div className="mt-8 space-y-4">
-                                    <h4 className="text-text-primary font-bold text-xs uppercase tracking-[3px] mb-2 transition-colors">Key Achievements:</h4>
-                                    <div className="space-y-3">
-                                        {[
-                                            "Top 15 nationally at WCE Hackathon 2026",
-                                            "Top 120 teams at Project Morphosis 2026",
-                                            "Top 52 across MH at Codeshetra 2026"
-                                        ].map((achievement, i) => (
-                                            <div key={i} className="flex items-center gap-3 text-xs font-bold text-text-secondary">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                                <span>{achievement}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className="mt-8 space-y-4">
-                                    <h4 className="text-text-primary font-bold text-xs uppercase tracking-[3px] mb-2 transition-colors">Certifications:</h4>
-                                    <div className="space-y-3">
-                                        {[
-                                            "Full Stack Development — Apna College (2024)",
-                                            "Cisco Cybersecurity Internship — Cisco (2025)"
-                                        ].map((cert, i) => (
-                                            <div key={i} className="flex items-center gap-3 text-xs font-bold text-text-secondary">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                                                <span>{cert}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className="mt-8 p-6 rounded-2xl transition-all duration-500 skeuo-inner">
-                                    <h4 className="text-text-primary font-bold text-[10px] uppercase tracking-[3px] mb-2 transition-colors">Latest Experience:</h4>
-                                    <p className="text-text-primary font-bold text-sm">Web Dev Intern @ AI Pathshaala</p>
-                                    <p className="text-text-secondary text-[10px] uppercase tracking-widest mt-1 opacity-60">June 2025 – August 2025</p>
-                                </div>
-                            </div>
-                        </motion.div>
+export const AboutRight = () => {
+    return (
+        <div className="space-y-2.5 sm:space-y-3">
+            {/* At a Glance Overview */}
+            <div className="parchment-card p-2.5 sm:p-3 rounded-xl border border-parchment-border/80">
+                <h3 className="font-cinzel text-xs sm:text-sm font-bold text-ink-primary mb-2 flex items-center gap-1.5 text-gold-foil">
+                    <Scroll size={14} />
+                    <span>At a Glance • Quick Overview</span>
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-serif text-xs">
+                    <div className="flex items-center gap-1.5">
+                        <User size={13} className="text-gold-foil shrink-0" />
+                        <div>
+                            <span className="block font-cinzel text-[8px] uppercase tracking-wider text-ink-faded font-bold">Name</span>
+                            <strong className="text-ink-primary">Aniket Gawade</strong>
+                        </div>
                     </div>
-
+                    <div className="flex items-center gap-1.5">
+                        <Briefcase size={13} className="text-gold-foil shrink-0" />
+                        <div>
+                            <span className="block font-cinzel text-[8px] uppercase tracking-wider text-ink-faded font-bold">Role</span>
+                            <strong className="text-ink-primary">Full-Stack Developer</strong>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                        <MapPin size={13} className="text-gold-foil shrink-0" />
+                        <div>
+                            <span className="block font-cinzel text-[8px] uppercase tracking-wider text-ink-faded font-bold">Location</span>
+                            <strong className="text-ink-primary">Sawantwadi, Maharashtra, India</strong>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                        <GraduationCap size={13} className="text-gold-foil shrink-0" />
+                        <div>
+                            <span className="block font-cinzel text-[8px] uppercase tracking-wider text-ink-faded font-bold">Institution</span>
+                            <strong className="text-ink-primary">DYPCET, Kolhapur (8.8 CGPA)</strong>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </section>
+
+            {/* Achievements & Competitions */}
+            <div className="parchment-card p-2.5 sm:p-3 rounded-xl border border-parchment-border/80">
+                <div className="flex items-center gap-1.5 font-cinzel font-bold text-[11px] uppercase tracking-wider text-ink-primary mb-1.5">
+                    <Trophy size={14} className="text-amber-500" />
+                    <span>Achievements & Competitions</span>
+                </div>
+                <div className="space-y-1 font-serif text-xs text-ink-secondary">
+                    {[
+                        "700+ Algorithmic Problems Solved (LeetCode & Competitive Coding)",
+                        "Top 15 — WCE National Hackathon 2026 (out of 1,500+ teams)",
+                        "Top 52 in Maharashtra — Codeshetra 2026",
+                        "Top 120 Nationwide — Project Morphosis 2026",
+                        "Rank 1 — 100 Days Coding Challenge (Coding Club DYPCET)"
+                    ].map((ach, i) => (
+                        <div key={i} className="flex items-start gap-1.5">
+                            <span className="text-gold-foil font-bold">✦</span>
+                            <span>{ach}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Certifications */}
+            <div className="parchment-card p-2.5 sm:p-3 rounded-xl border border-parchment-border/80">
+                <div className="flex items-center gap-1.5 font-cinzel font-bold text-[11px] uppercase tracking-wider text-ink-primary mb-1.5">
+                    <Award size={14} className="text-emerald-500" />
+                    <span>Certifications</span>
+                </div>
+                <div className="space-y-1 font-serif text-xs">
+                    {[
+                        { title: "Alpha: DSA with Java", org: "Apna College", id: "6a316b476a79b1d1970b7482" },
+                        { title: "Full Stack Web Development (2024)", org: "Apna College", id: "677c2348f6166b543509d390" },
+                        { title: "Cisco Cybersecurity Internship (2025)", org: "Cisco", id: "STU668d345987e1d1720530009" }
+                    ].map((cert, idx) => (
+                        <div key={idx} className="p-1.5 rounded-lg bg-parchment-sheet/60 border border-parchment-border/50 flex items-center justify-between gap-2">
+                            <p className="font-bold text-ink-primary text-xs truncate">{cert.title}</p>
+                            <p className="text-ink-faded text-[9px] shrink-0 font-mono text-gold-foil">{cert.org}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+};
+
+const About = () => {
+    return (
+        <BookSpread
+            id="about"
+            chapterNumber="Chapter I"
+            chapterTitle="About Me & Background"
+            leftContent={<AboutLeft />}
+            rightContent={<AboutRight />}
+            leftPageNumber="Page 3"
+            rightPageNumber="Page 4"
+        />
     );
 };
 
