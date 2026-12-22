@@ -52,7 +52,7 @@ const DOMAIN_DOORS = [
       "850+ LeetCode Solved",
       "Rank 1 — DYPCET 100 Days Challenge",
       "Top 15 — WCE National Hackathon",
-      "4 Verified Certificates",
+      "8 Verified Certificates",
       "Project Morpheus 2026"
     ],
     title: "Achievements & Verified Certificates",
@@ -63,15 +63,15 @@ const DOMAIN_DOORS = [
       "850+ algorithmic problems solved on LeetCode with optimal asymptotic complexity",
       "Top 15 finalist in WCE National Hackathon 2026 out of 1,500+ teams",
       "Rank 1 champion in the DYPCET 100 Days Coding Challenge",
-      "Verified certificates from AI Pathshalaa, Apna College, and SIT Lonavala"
+      "Verified certificates from Cisco, AI Pathshalaa, Apna College, WCE Sangli & One IT Solutions"
     ],
     skills: [
       { name: "LeetCode 850+", level: "DSA", desc: "Dynamic Programming, Graphs, Trees & Greedy" },
       { name: "Top 15 WCE Hack", level: "National", desc: "Out of 1,500+ competing teams" },
       { name: "Rank 1 DYPCET", level: "Campus #1", desc: "100 Days Coding Challenge Champion" },
-      { name: "4 Certificates", level: "Verified", desc: "AI Pathshalaa, Apna College & SIT Lonavala" }
+      { name: "8 Certificates", level: "Verified", desc: "Cisco, AI Pathshalaa, Apna College, WCE & One IT" }
     ],
-    metrics: ["850+ LeetCode Solved", "Top 15 National Finalist", "4 Verified Certificates"]
+    metrics: ["850+ LeetCode Solved", "Top 15 National Finalist", "8 Verified Certificates"]
   },
   {
     id: "03",
@@ -83,10 +83,11 @@ const DOMAIN_DOORS = [
     headline: "Featured Projects",
     subhead: "PRODUCTION APPS, ENTERPRISE AUDIT & AI WORKFLOWS",
     bullets: [
+      "AutoDirector AI Studio",
+      "RepoGenius (Git-AI)",
+      "AlgoVision CS Visualizer",
       "Sensai AI Career Coach",
-      "Audit Management System",
-      "Learning Management System",
-      "Immersive 3D Portfolio"
+      "Audit System & Edemy LMS"
     ],
     title: "Selected Engineering Works",
     category: "Full-Stack Applications, AI Integrations & Enterprise Systems",
@@ -104,7 +105,7 @@ const DOMAIN_DOORS = [
       { name: "LMS Platform", level: "FinTech", desc: "React, Redux, Node, Express, Stripe, MongoDB" },
       { name: "3D Portfolio", level: "WebGL", desc: "React, GSAP, Tailwind CSS, Three.js Canvas" }
     ],
-    metrics: ["4 Live Production Apps", "Zero-Loss Stripe Webhooks", "Gemini AI Integrated"]
+    metrics: ["6 Live & Open-Source Apps", "AI, FFmpeg & RAG Systems", "Stripe & JWT Production Ready"]
   },
   {
     id: "04",

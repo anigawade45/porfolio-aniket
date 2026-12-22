@@ -1,20 +1,27 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Github, ShieldCheck, Linkedin, Code2, Terminal, Trophy, Instagram, Mail, MessageCircle, Award } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Github, ShieldCheck, Linkedin, Code2, Terminal, Trophy, Instagram, Mail, MessageCircle } from 'lucide-react';
 import ScrollStack, { ScrollStackItem } from './ScrollStack';
 import Folder from './Folder';
+import LiquidDrag from './LiquidDrag';
 import { DOOR_ROUTES } from '../lib/routes';
 
-import project1 from '../assets/Project1.png';
-import project2 from '../assets/Project2.png';
-import project3 from '../assets/Project3.png';
-import project4 from '../assets/Project4.png';
+import algoVisionImg from '../assets/AlgoVision.png';
+import autoDirectorImg from '../assets/AudirectorAI.png';
+import auditImg from '../assets/Audit.png';
+import edemyLmsImg from '../assets/EdemyLMS.png';
+import repoGeniusImg from '../assets/RepoGenesis.png';
+import sensaiImg from '../assets/SensAi.png';
 
 import internshipCertImg from '../assets/Internship certificate.jpg';
 import mernCertPdf from '../assets/MERN_Stack-certificate.pdf';
 import dsaCertPdf from '../assets/certificate-sigma-40-dsa-67f7d79f6183f55a0c0f6bc6.pdf';
 import sitCertPdf from '../assets/SIT_Lonavala.pdf';
+import dypcet100DaysImg from '../assets/cert-dypcet-100days.jpg';
+import wceHackathonImg from '../assets/cert-wce-hackathon-2026.jpg';
+import ciscoCyberImg from '../assets/cert-cisco-cybersecurity.jpg';
+import cppOneItImg from '../assets/cert-cpp-oneit.jpg';
 
 // Domain-specific technologies and exhibition content hanging on the clothesline
 const DOMAIN_TECHNOLOGIES = {
@@ -193,6 +200,102 @@ const DOMAIN_TECHNOLOGIES = {
         badgeBg: "rgba(16, 185, 129, 0.2)",
         badgeFg: "#6EE7B7",
         isCert: true
+      },
+      {
+        id: "cert-dypcet-100days",
+        name: "100 Days of Code — 1st Place",
+        subtitle: "Coding Club · DYPCET, Kolhapur",
+        credentialId: "Final Coding Round · Rank 1",
+        date: "4 May 2026",
+        issued: "D. Y. Patil College of Engg. & Tech.",
+        level: "1ST PLACE",
+        tagline: "CERTIFICATE OF ACHIEVEMENT",
+        desc: "Secured 1st position in the 100 Days of Code Challenge — Final Coding Round, organized by the DYPCET Coding Club.",
+        highlights: [
+          "1st Position — Final Coding Round",
+          "Signed by Mrs. R. S. Jadhav (Faculty Coordinator)",
+          "Co-signed by Dr. R. A. Patil (Dean Students Affairs)"
+        ],
+        previewType: "image",
+        previewSrc: dypcet100DaysImg,
+        fileUrl: dypcet100DaysImg,
+        gradient: "linear-gradient(155deg, #2b2310 0%, #151108 100%)",
+        accent: "#FACC15",
+        badgeBg: "rgba(250, 204, 21, 0.18)",
+        badgeFg: "#FEF08A",
+        isCert: true
+      },
+      {
+        id: "cert-wce-hackathon",
+        name: "WCE Hackathon 2026 — Finalist",
+        subtitle: "Walchand College of Engineering, Sangli",
+        credentialId: "Team Pathfinders · Expert Track",
+        date: "20th – 21st March 2026",
+        issued: "WCE ACM Student Chapter · Vision 2026",
+        level: "FINALIST",
+        tagline: "NATIONAL HACKATHON",
+        desc: "Emerged as a Finalist in the Expert Track of WCE Hackathon 2026, a 24-hour coding and innovation marathon organized by the WCE ACM Student Chapter.",
+        highlights: [
+          "Expert Track · Team Pathfinders",
+          "24-Hour National Coding & Innovation Marathon",
+          "Signed by WCE Sangli Director & ACM Chapter"
+        ],
+        previewType: "image",
+        previewSrc: wceHackathonImg,
+        fileUrl: wceHackathonImg,
+        gradient: "linear-gradient(155deg, #1b2238 0%, #0d111d 100%)",
+        accent: "#60A5FA",
+        badgeBg: "rgba(96, 165, 250, 0.2)",
+        badgeFg: "#BFDBFE",
+        isCert: true
+      },
+      {
+        id: "cert-cisco-cyber",
+        name: "Cybersecurity Virtual Internship",
+        subtitle: "Cisco Networking Academy · AICTE",
+        credentialId: "STU668d345987e1d1720530009",
+        date: "June – August 2025",
+        issued: "Signed by Marcella O' Shea (Cisco APJ)",
+        level: "CISCO · AICTE",
+        tagline: "VIRTUAL INTERNSHIP 2025",
+        desc: "Completed the Cisco AICTE Virtual Internship Program 2025 in Cybersecurity, in partnership with Ministry of Education, Skill India, EdCreate, TASK, and ICT Academy.",
+        highlights: [
+          "Cisco Networking Academy & AICTE",
+          "Ministry of Education · Skill India Initiative",
+          "Student ID: STU668d345987e1d1720530009"
+        ],
+        previewType: "image",
+        previewSrc: ciscoCyberImg,
+        fileUrl: ciscoCyberImg,
+        gradient: "linear-gradient(155deg, #0d2636 0%, #07141d 100%)",
+        accent: "#22D3EE",
+        badgeBg: "rgba(34, 211, 238, 0.2)",
+        badgeFg: "#A5F3FC",
+        isCert: true
+      },
+      {
+        id: "cert-cpp-oneit",
+        name: "C++ Programming Course",
+        subtitle: "One IT Solutions Pvt. Ltd., Gadhinglaj",
+        credentialId: "Certificate of Achievement",
+        date: "10 Jun 2024 – 13 Jul 2024",
+        issued: "Issued 15th July 2024",
+        level: "C++",
+        tagline: "CERTIFICATE OF ACHIEVEMENT",
+        desc: "Successfully completed the C++ Programming course at One IT Solutions Pvt. Ltd., building strong foundations in OOP and systems programming.",
+        highlights: [
+          "Core C++ & Object-Oriented Programming",
+          "Signed by Sagar T. Patil (Director)",
+          "One IT Solutions Pvt. Ltd., Gadhinglaj"
+        ],
+        previewType: "image",
+        previewSrc: cppOneItImg,
+        fileUrl: cppOneItImg,
+        gradient: "linear-gradient(155deg, #1b2a14 0%, #0e160a 100%)",
+        accent: "#84CC16",
+        badgeBg: "rgba(132, 204, 22, 0.2)",
+        badgeFg: "#D9F99D",
+        isCert: true
       }
     ]
   },
@@ -213,14 +316,80 @@ const DOMAIN_TECHNOLOGIES = {
     },
     items: [
       {
+        id: "project-autodirector",
+        name: "AutoDirector AI Studio",
+        subtitle: "AI-Native Video Creation & Editing Platform",
+        period: "2026",
+        level: "AI VIDEO ENGINE",
+        tagline: "TYPESCRIPT, FFMPEG, BULLMQ & GEMINI",
+        desc: "Conversational video editing studio built on deterministic 5-pass FFmpeg rendering, phonetic word-sync, and branching version trees.",
+        image: autoDirectorImg,
+        tech: ["TypeScript", "React.js", "Express.js", "FFmpeg", "BullMQ", "Gemini AI", "Docker"],
+        highlights: [
+          "Deterministic 5-Pass FFmpeg Pipeline",
+          "Kinetic Word-Pop Phonetic Sync",
+          "Branching Non-Destructive Edit History"
+        ],
+        live: null,
+        github: "https://github.com/anigawade45/AutoDirector",
+        accent: "#F4B4B4",
+        badgeBg: "rgba(244, 180, 180, 0.18)",
+        badgeFg: "#FECACA",
+        isProject: true
+      },
+      {
+        id: "project-repogenius",
+        name: "RepoGenius",
+        subtitle: "AI Repository Intelligence & Analysis",
+        period: "2026",
+        level: "RAG & DEVTOOLS",
+        tagline: "REACT, NODE.JS, SEMANTIC SEARCH & AI",
+        desc: "Understand, analyze, and document GitHub repositories using semantic code search, interactive AI chat with line citations, and security auditing.",
+        image: repoGeniusImg,
+        tech: ["React.js", "Node.js", "Express.js", "Semantic Search", "Gemini AI", "Tailwind CSS"],
+        highlights: [
+          "Natural-Language Codebase Q&A",
+          "Exact Source Code Line Citations",
+          "Automated Docs & Security Auditing"
+        ],
+        live: "https://git-ai-beta.vercel.app/",
+        github: "https://github.com/anigawade45/Git-AI",
+        accent: "#A78BFA",
+        badgeBg: "rgba(167, 139, 250, 0.2)",
+        badgeFg: "#DDD6FE",
+        isProject: true
+      },
+      {
+        id: "project-algovision",
+        name: "AlgoVision",
+        subtitle: "Interactive CS Learning & AI Tutor",
+        period: "Final Year Project",
+        level: "INTERACTIVE CS",
+        tagline: "REACT, OGL, NODE.JS & AI MENTOR",
+        desc: "Turns complex Computer Science concepts — algorithms, databases, OS, networks, and system design — into interactive visual experiences.",
+        image: algoVisionImg,
+        tech: ["React.js", "Node.js", "OGL / WebGL", "Tailwind CSS", "AI Tutor", "JavaScript"],
+        highlights: [
+          "Step-by-Step Algorithm Visualizations",
+          "OS, DBMS, Networks & System Design",
+          "Built-In Interactive AI Mentor"
+        ],
+        live: "https://algo-vision-six.vercel.app/",
+        github: "https://github.com/anigawade45/Algo-Vision-",
+        accent: "#60A5FA",
+        badgeBg: "rgba(96, 165, 250, 0.2)",
+        badgeFg: "#BFDBFE",
+        isProject: true
+      },
+      {
         id: "project-sensai",
         name: "Sensai AI Career Coach",
         subtitle: "Intelligent Resume & Advisory Platform",
         period: "July 2025 – Nov 2025",
         level: "AI PLATFORM",
-        tagline: "NEXT.JS 14, PRISMA & GEMINI AI",
-        desc: "AI-powered career platform providing personalized resume feedback, skill-gap analysis, and interview preparation using Gemini AI.",
-        image: project1,
+        tagline: "NEXT.JS, PRISMA, NEON & GEMINI AI",
+        desc: "AI-powered career platform providing personalized resume feedback, skill-gap analysis, and interview preparation using Gemini AI and Clerk.",
+        image: sensaiImg,
         tech: ["Next.js", "PostgreSQL", "Prisma", "Clerk", "Tailwind CSS", "Gemini AI"],
         highlights: [
           "Gemini AI Multi-Modal Advisory",
@@ -229,7 +398,6 @@ const DOMAIN_TECHNOLOGIES = {
         ],
         live: "https://sensai-orcin.vercel.app/",
         github: "https://github.com/anigawade45",
-        gradient: "linear-gradient(145deg, #2b1126 0%, #130510 100%)",
         accent: "#E879F9",
         badgeBg: "rgba(232, 121, 249, 0.2)",
         badgeFg: "#F0ABFC",
@@ -238,21 +406,20 @@ const DOMAIN_TECHNOLOGIES = {
       {
         id: "project-audit",
         name: "Audit Management System",
-        subtitle: "Enterprise Compliance & Audit Suite",
+        subtitle: "Multilingual Society Accounting & Audit Suite",
         period: "Jan 2026 – July 2026",
         level: "ENTERPRISE",
-        tagline: "REACT, NODE, MONGODB & JWT",
-        desc: "Full-stack audit management platform supporting financial workflows, audit trail reporting, and role-based access control with Jest testing.",
-        image: project3,
+        tagline: "REACT, NODE.JS, MONGODB, JWT & JEST",
+        desc: "Full-stack MERN audit platform supporting Marathi & English financial workflows, role-based access control, audit trail reporting, and Jest testing.",
+        image: auditImg,
         tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Jest"],
         highlights: [
           "Role-Based Access Control (RBAC)",
-          "Stateless RESTful Audit Logging",
+          "Marathi & English Accounting Dashboard",
           "Automated Jest Unit & Integration Tests"
         ],
-        live: "https://audit-frontend-zeta.vercel.app",
+        live: "https://audit-frontend-zeta.vercel.app/",
         github: "https://github.com/anigawade45",
-        gradient: "linear-gradient(145deg, #102433 0%, #06111a 100%)",
         accent: "#38BDF8",
         badgeBg: "rgba(56, 189, 248, 0.2)",
         badgeFg: "#7DD3FC",
@@ -260,48 +427,24 @@ const DOMAIN_TECHNOLOGIES = {
       },
       {
         id: "project-lms",
-        name: "Learning Management System",
+        name: "Edemy LMS",
         subtitle: "Educational Platform & Stripe Payments",
         period: "Feb 2025 – May 2025",
         level: "FINTECH & EDTECH",
         tagline: "REACT, REDUX, EXPRESS & STRIPE",
         desc: "Full-stack learning platform supporting course management, learner progress tracking, video workflows, and secure Stripe payments.",
-        image: project2,
+        image: edemyLmsImg,
         tech: ["React.js", "Redux", "Node.js", "Express.js", "MongoDB", "Stripe"],
         highlights: [
           "Idempotent Stripe Webhook Checkout",
           "Atomic Redux Toolkit Course State",
           "Video Streaming & Progress Tracking"
         ],
-        live: "https://lms-frontend-beta-seven.vercel.app/",
+        live: "http://lms-frontend-beta-seven.vercel.app/",
         github: "https://github.com/anigawade45",
-        gradient: "linear-gradient(145deg, #2e1c10 0%, #140b05 100%)",
-        accent: "#FB923C",
-        badgeBg: "rgba(251, 146, 60, 0.2)",
-        badgeFg: "#FDBA74",
-        isProject: true
-      },
-      {
-        id: "project-portfolio",
-        name: "Immersive 3D Portfolio",
-        subtitle: "WebGL Experience & Skeuomorphic UI",
-        period: "2026",
-        level: "CREATIVE TECH",
-        tagline: "REACT, GSAP, THREE.JS & LENIS",
-        desc: "Personal portfolio featuring 3D architectural doors, physics-based clothesline galleries, Lenis smooth scrolling, and custom UI components.",
-        image: project4,
-        tech: ["React", "GSAP", "Tailwind CSS", "WebGL", "Lenis", "Three.js"],
-        highlights: [
-          "Inertial Physics Clothesline Gallery",
-          "Architectural 3D Aperture Doors",
-          "Sub-Pixel GPU 60 FPS Transitions"
-        ],
-        live: "https://porfolio-aniket-eta.vercel.app/",
-        github: "https://github.com/anigawade45",
-        gradient: "linear-gradient(145deg, #271430 0%, #110715 100%)",
-        accent: "#C084FC",
-        badgeBg: "rgba(192, 132, 252, 0.2)",
-        badgeFg: "#E9D5FF",
+        accent: "#60A5FA",
+        badgeBg: "rgba(96, 165, 250, 0.2)",
+        badgeFg: "#BFDBFE",
         isProject: true
       }
     ]
@@ -405,61 +548,6 @@ const DOMAIN_TECHNOLOGIES = {
     ]
   }
 };
-
-// Achievements shown in Door 02 alongside the 4 verified certificates
-const ACHIEVEMENTS_LIST = [
-  {
-    id: "ach-leetcode",
-    metric: "850+",
-    metricLabel: "Problems Solved",
-    title: "LeetCode DSA Mastery",
-    org: "LeetCode · Active Solver",
-    level: "ALGORITHMS",
-    desc: "850+ algorithmic problems solved across Dynamic Programming, Graph Theory, Trees, Heaps & Greedy.",
-    link: "https://leetcode.com/u/anigawade45/",
-    accent: "#F59E0B"
-  },
-  {
-    id: "ach-dypcet",
-    metric: "RANK 1",
-    metricLabel: "1st Place Overall",
-    title: "100 Days Coding Challenge",
-    org: "Coding Club DYPCET",
-    level: "CAMPUS CHAMPION",
-    desc: "Secured Rank 1 on the campus leaderboard with an unbroken 100-day coding streak and zero missed days.",
-    accent: "#EAB308"
-  },
-  {
-    id: "ach-wce",
-    metric: "TOP 15",
-    metricLabel: "of 1,500+ Teams",
-    title: "WCE National Hackathon 2026",
-    org: "Walchand College of Engineering",
-    level: "NATIONAL FINALIST",
-    desc: "Ranked Top 15 nationwide in an intensive 36-hour sprint building and pitching a full-stack product.",
-    accent: "#10B981"
-  },
-  {
-    id: "ach-codeshetra",
-    metric: "TOP 52",
-    metricLabel: "Across Maharashtra",
-    title: "Codeshetra State Championship",
-    org: "State-Level Contest",
-    level: "STATE RANK",
-    desc: "Top 52 finish among thousands of engineering programmers across Maharashtra under strict contest limits.",
-    accent: "#38BDF8"
-  },
-  {
-    id: "ach-morphosis",
-    metric: "TOP 120",
-    metricLabel: "National Showcase",
-    title: "Project Morphosis Showcase",
-    org: "National Engineering Exhibition",
-    level: "INNOVATION",
-    desc: "Selected among the Top 120 engineering projects nationwide for technical architecture and real-world impact.",
-    accent: "#C084FC"
-  }
-];
 
 // Map official vector/raster emblems in /public/tech-icons/
 const ICON_MAP = {
@@ -738,14 +826,12 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
   // Skill category filter state for Door 01 ("All", "Frontend", "Backend & DB", "AI & GenAI", "Core CS")
   const [skillFilter, setSkillFilter] = useState('All');
   const [selectedProjectIdx, setSelectedProjectIdx] = useState(0);
-  const [door02Tab, setDoor02Tab] = useState('certs');
 
   if (domain?.id !== prevDomainProp) {
     setPrevDomainProp(domain?.id);
     setSelectedDomainId(null);
     setSkillFilter('All');
     setSelectedProjectIdx(0);
-    setDoor02Tab('certs');
   }
 
   const activeDomainId = selectedDomainId || domain?.id || "01";
@@ -782,7 +868,6 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
     setSelectedDomainId(newId);
     setSkillFilter('All');
     setSelectedProjectIdx(0);
-    setDoor02Tab('certs');
     setScrollProgress(0);
     const route = DOOR_ROUTES[newId];
     if (route) navigate(route);
@@ -938,38 +1023,6 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
               </p>
             </div>
 
-            {/* If on Door 02 (Achievements & Certs), toggle between Certificates & Achievements */}
-            {activeDomainId === '02' && (
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setDoor02Tab('certs')}
-                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer border ${
-                    door02Tab === 'certs'
-                      ? 'bg-purple-500/25 text-purple-200 border-purple-400/60 font-bold'
-                      : 'bg-white/5 hover:bg-white/12 text-white/75 hover:text-white border-white/10'
-                  }`}
-                >
-                  <Award className="w-3.5 h-3.5" />
-                  <span>Certificates</span>
-                  <span className="px-1.5 rounded-full bg-white/10 text-[10px]">{domainData.items.length}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDoor02Tab('achievements')}
-                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer border ${
-                    door02Tab === 'achievements'
-                      ? 'bg-amber-500/25 text-amber-200 border-amber-400/60 font-bold'
-                      : 'bg-white/5 hover:bg-white/12 text-white/75 hover:text-white border-white/10'
-                  }`}
-                >
-                  <Trophy className="w-3.5 h-3.5" />
-                  <span>Achievements</span>
-                  <span className="px-1.5 rounded-full bg-white/10 text-[10px]">{ACHIEVEMENTS_LIST.length}</span>
-                </button>
-              </div>
-            )}
-
             {/* If on Door 01 (Skills), show 4 layer focus filter pills */}
             {activeDomainId === '01' && (
               <div className="flex flex-wrap items-center gap-1.5 pt-2">
@@ -1040,67 +1093,6 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
           </div>
         </div>
       ) : activeDomainId === '02' ? (
-        door02Tab === 'achievements' ? (
-          <div className="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-4 sm:px-8 lg:px-16 flex items-center justify-center py-4">
-            <div className="w-full max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {ACHIEVEMENTS_LIST.map((ach, idx) => (
-                <div
-                  key={ach.id}
-                  className="rounded-2xl p-5 border border-white/12 bg-white/[0.03] hover:bg-white/[0.06] transition-all duration-300 flex flex-col justify-between gap-3 relative overflow-hidden group hover:-translate-y-1"
-                  style={{
-                    borderColor: `${ach.accent}35`,
-                    boxShadow: `0 14px 30px -12px rgba(0,0,0,0.65)`
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase"
-                      style={{
-                        background: `${ach.accent}20`,
-                        color: ach.accent,
-                        border: `1px solid ${ach.accent}45`
-                      }}
-                    >
-                      0{idx + 1} · {ach.level}
-                    </span>
-                    <Trophy className="w-4 h-4 opacity-70" style={{ color: ach.accent }} />
-                  </div>
-
-                  <div>
-                    <div
-                      className="text-3xl font-black font-mono tracking-tight leading-none"
-                      style={{ color: ach.accent }}
-                    >
-                      {ach.metric}
-                    </div>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-white/55 mt-1">
-                      {ach.metricLabel}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-base font-bold text-white leading-tight">{ach.title}</h3>
-                    <p className="text-[11px] font-mono text-white/55 mt-0.5">{ach.org}</p>
-                    <p className="text-xs text-white/75 leading-relaxed mt-2">{ach.desc}</p>
-                  </div>
-
-                  {ach.link && (
-                    <a
-                      href={ach.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono font-semibold hover:underline pt-1"
-                      style={{ color: ach.accent }}
-                    >
-                      <span>View Live Profile</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
         <div className="flex-1 min-h-0 w-full relative overflow-hidden">
           <ScrollStack
             itemDistance={60}
@@ -1223,35 +1215,32 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
             ))}
           </ScrollStack>
         </div>
-        )
       ) : activeDomainId === '03' ? (() => {
         const activeIdx = selectedProjectIdx ?? 0;
         const proj = domainData.items[activeIdx] || domainData.items[0];
-        return (
-          <div className="flex-1 min-h-0 w-full relative overflow-y-auto lg:overflow-hidden px-4 sm:px-8 lg:px-16 flex items-center justify-center py-2">
-            {/* Subtle ambient dot grid + dynamic project accent glow */}
-            <div
-              className="pointer-events-none absolute inset-0 opacity-25"
-              style={{
-                backgroundImage:
-                  'radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px)',
-                backgroundSize: '26px 26px',
-                maskImage:
-                  'radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%)',
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%)'
-              }}
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -top-24 right-[10%] w-[460px] h-[460px] rounded-full blur-[120px] transition-colors duration-700"
-              style={{ background: `${proj.accent}22` }}
-              aria-hidden="true"
-            />
+        const PALETTES = [
+          { background: '#eddcd6', color: '#2c1612', title: 'AutoDirector', imageScale: 1.1 },
+          { background: '#d9d4f0', color: '#1a1333', title: 'RepoGenius', imageScale: 1.1 },
+          { background: '#cce0fb', color: '#0b224a', title: 'AlgoVision', imageScale: 1.1 },
+          { background: '#ead8f0', color: '#24102b', title: 'Sensai AI', imageScale: 1.1 },
+          { background: '#d8e5ea', color: '#11222b', title: 'Audit System', imageScale: 1.1 },
+          { background: '#d4e4f7', color: '#0d2542', title: 'Edemy LMS', imageScale: 1.1 }
+        ];
+        const liquidItems = domainData.items.map((p, idx) => ({
+          title: PALETTES[idx]?.title || p.name,
+          image: p.image,
+          background: PALETTES[idx]?.background || '#d4d7e5',
+          color: PALETTES[idx]?.color || '#171923',
+          imageScale: PALETTES[idx]?.imageScale ?? 1.04,
+          rounded: true,
+          alt: p.subtitle
+        }));
 
-            <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-              {/* Left: Interactive 3D Physics Folder + Selector Pills */}
-              <div className="lg:col-span-5 flex flex-col items-center justify-center pt-10 sm:pt-14 pb-2">
+        return (
+          <div className="flex-1 min-h-0 w-full relative overflow-y-auto lg:overflow-hidden px-4 sm:px-8 lg:px-12 flex items-center justify-center py-2">
+            <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center h-full max-h-[640px]">
+              {/* Left: Interactive 3D Physics Folder (All 6 Projects) */}
+              <div className="lg:col-span-4 flex flex-col items-center justify-center pt-8 sm:pt-10 lg:pt-6">
                 <Folder
                   mode="flap"
                   variant="solid"
@@ -1261,7 +1250,7 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
                   tabPosition="right"
                   label="Projects"
                   openOn="click"
-                  size={1.2}
+                  size={1.08}
                   frost={0.25}
                   tilt={0.5}
                   speed={1}
@@ -1278,12 +1267,12 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
                   onItemClick={(_, idx) => setSelectedProjectIdx(idx)}
                 />
 
-                <p className="mt-7 text-[11px] font-mono uppercase tracking-[0.16em] text-white/50 text-center">
-                  Click folder to open · Drag or select a project
+                <p className="mt-6 text-[10.5px] font-mono uppercase tracking-[0.16em] text-white/50 text-center">
+                  Open folder · Click a project to slide
                 </p>
 
-                {/* Quick Project Selector Pills */}
-                <div className="mt-4 flex flex-wrap justify-center gap-2 max-w-md">
+                {/* Quick Jump Pills synced with Folder & LiquidDrag */}
+                <div className="mt-3 flex flex-wrap justify-center gap-1.5 max-w-xs">
                   {domainData.items.map((p, idx) => {
                     const isActive = activeIdx === idx;
                     return (
@@ -1291,102 +1280,107 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
                         key={p.id}
                         type="button"
                         onClick={() => setSelectedProjectIdx(idx)}
-                        className={`px-3 py-1.5 rounded-full text-[11px] font-mono transition-all cursor-pointer border ${
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-all cursor-pointer border ${
                           isActive
-                            ? 'text-white font-bold shadow-lg'
-                            : 'bg-white/5 hover:bg-white/12 text-white/70 hover:text-white border-white/10'
+                            ? 'text-white font-bold shadow-md'
+                            : 'bg-white/5 hover:bg-white/12 text-white/65 hover:text-white border-white/10'
                         }`}
                         style={
                           isActive
                             ? {
                                 background: `${p.accent}28`,
-                                borderColor: `${p.accent}80`
+                                borderColor: `${p.accent}85`
                               }
                             : undefined
                         }
                       >
-                        0{idx + 1} · {p.name}
+                        0{idx + 1} · {PALETTES[idx]?.title || p.name}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Right: Active Project Showcase Card */}
-              <div className="lg:col-span-7 w-full">
+              {/* Right: WebGL2 LiquidDrag Glass Carousel + Metadata Bar */}
+              <div className="lg:col-span-8 flex flex-col gap-3 min-w-0 w-full h-full justify-center">
+                <div className="w-full h-[clamp(220px,42vh,380px)] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.55)] relative">
+                  <LiquidDrag
+                    items={liquidItems}
+                    initialIndex={0}
+                    activeIndex={activeIdx}
+                    duration={0.85}
+                    dragSensitivity={1}
+                    distortion={1}
+                    dispersion={1}
+                    shine={1}
+                    titleSize={0.54}
+                    imageSize={1.38}
+                    rotateImages={false}
+                    fontFamily="Helvetica Neue, Arial, sans-serif"
+                    fontWeight={600}
+                    maxDpr={2}
+                    draggable
+                    keyboard
+                    showArrows
+                    loop
+                    onIndexChange={setSelectedProjectIdx}
+                    ariaLabel="Featured projects carousel"
+                  />
+                </div>
+
+                {/* Active Project Metadata & Action Bar */}
                 <div
                   key={proj.id}
-                  className="rounded-2xl p-4 sm:p-5 border border-white/15 shadow-2xl relative overflow-hidden animate-in fade-in duration-300"
-                  style={{
-                    background: proj.gradient || '#18181b',
-                    borderColor: `${proj.accent}40`
-                  }}
+                  className="w-full flex-none rounded-2xl px-4 sm:px-5 py-3 border border-white/12 bg-white/[0.04] backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in duration-300"
+                  style={{ borderColor: `${proj.accent}40` }}
                 >
-                  <div className="relative w-full h-[clamp(145px,24vh,215px)] rounded-xl overflow-hidden border border-white/10 bg-black/50 mb-3">
-                    <img
-                      src={proj.image}
-                      alt={proj.name}
-                      className="w-full h-full object-cover object-top"
-                      draggable={false}
-                    />
-                    {proj.period && (
-                      <span className="absolute bottom-2 left-2 font-mono text-[10px] text-white/90 bg-black/75 px-2.5 py-0.5 rounded-md border border-white/10 backdrop-blur-xs">
-                        {proj.period}
-                      </span>
-                    )}
-                    <span
-                      className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase backdrop-blur-md"
-                      style={{
-                        background: 'rgba(10,10,14,0.75)',
-                        color: proj.badgeFg,
-                        border: `1px solid ${proj.accent}55`
-                      }}
-                    >
-                      0{activeIdx + 1} / 0{domainData.items.length}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span
-                      className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase"
-                      style={{
-                        background: proj.badgeBg,
-                        color: proj.badgeFg,
-                        border: `1px solid ${proj.accent}45`
-                      }}
-                    >
-                      {proj.level}
-                    </span>
-                    <span className="font-mono text-[10px] tracking-widest uppercase text-white/55">
-                      {proj.tagline}
-                    </span>
-                  </div>
-
-                  <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
-                    {proj.name}
-                  </h2>
-                  <p className="text-xs text-white/75 leading-relaxed mt-1 line-clamp-2">
-                    {proj.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mt-2.5">
-                    {proj.tech?.map((t, tIdx) => (
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
                       <span
-                        key={tIdx}
-                        className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/10 text-white/85 border border-white/10"
+                        className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase"
+                        style={{
+                          background: proj.badgeBg,
+                          color: proj.badgeFg,
+                          border: `1px solid ${proj.accent}45`
+                        }}
                       >
-                        {t}
+                        0{activeIdx + 1} / 0{domainData.items.length} · {proj.level}
                       </span>
-                    ))}
+                      {proj.period && (
+                        <span className="font-mono text-[10px] text-white/55">
+                          {proj.period}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col xl:flex-row xl:items-baseline gap-0.5 xl:gap-2.5">
+                      <h2 className="text-sm sm:text-base font-black text-white tracking-tight shrink-0">
+                        {proj.name}
+                      </h2>
+                      <p className="text-xs text-white/70 truncate">
+                        {proj.desc}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {proj.tech?.map((t, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-white/8 text-white/85 border border-white/10"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center gap-3">
+                  <div className="flex items-center gap-2 shrink-0">
                     {proj.live && (
                       <a
                         href={proj.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-neutral-900 hover:bg-neutral-200 text-xs font-mono font-bold transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-neutral-900 hover:bg-neutral-200 text-xs font-mono font-bold transition-colors whitespace-nowrap"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Live Demo</span>
@@ -1397,10 +1391,10 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
                         href={proj.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-medium transition-colors border border-white/15"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-medium transition-colors border border-white/15 whitespace-nowrap"
                       >
                         <Github className="w-3.5 h-3.5" />
-                        <span>GitHub Code</span>
+                        <span>GitHub</span>
                       </a>
                     )}
                   </div>
