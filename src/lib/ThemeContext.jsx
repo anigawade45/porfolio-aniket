@@ -5,8 +5,9 @@ const ThemeContext = createContext();
 export const ThemeProvider = ({ children }) => {
     const [theme, setTheme] = useState(() => {
         const saved = localStorage.getItem('theme');
-        if (saved) return saved;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (saved === 'dark' || saved === 'light') return saved;
+        // Default to clean light cream editorial theme as shown in Rishi's screenshot
+        return 'light';
     });
 
     useEffect(() => {
@@ -14,6 +15,7 @@ export const ThemeProvider = ({ children }) => {
         root.classList.remove('light', 'dark');
         root.classList.add(theme);
         root.setAttribute('data-theme', theme);
+        root.setAttribute('data-mode', theme);
         localStorage.setItem('theme', theme);
     }, [theme]);
 

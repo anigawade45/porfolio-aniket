@@ -1,231 +1,233 @@
-import React, { useState, useEffect } from 'react';
-import { useTheme } from '../lib/ThemeContext';
-import { useBook } from '../lib/BookContext';
-import { Flame, Moon, BookOpen, Scroll, Award, Sparkles, Feather, Download, Menu, X, ChevronRight, ListOrdered, Lock } from 'lucide-react';
-import ResumePDF from '../assets/Aniket_Resume.pdf';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Download, Menu, X } from 'lucide-react';
+import resumePdf from '../assets/Aniket_Resume.pdf';
 
-const Navbar = () => {
-    const [scrolled, setScrolled] = useState(false);
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    const { theme, toggleTheme } = useTheme();
-    const { currentSpread, goToSpread, isFlipping, toggleToc, closeCover, isCoverOpen, openCover } = useBook();
+const NAV_LINKS = [
+  { name: 'Home', to: '/' },
+  { name: 'Doors', to: '/doors' },
+  { name: 'Skills', to: '/skills' },
+  { name: 'Projects', to: '/projects' },
+  { name: 'My story', to: '/story' },
+  { name: 'Contact', to: '/contact' },
+];
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 30);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+const RESUME_FILE_NAME = 'Aniket_Gawade_Resume.pdf';
+const SCROLL_THRESHOLD = 30;
+const DESKTOP_QUERY = '(min-width: 768px)'; // matches Tailwind's `md`
+const MONTH_FORMAT = new Intl.DateTimeFormat('en-US', { month: 'long' });
 
-    const chapters = [
-        { index: 0, name: 'Prologue', title: 'The Inscription', icon: <BookOpen size={14} /> },
-        { index: 1, name: 'Chronicle', title: 'About & Exp', icon: <Scroll size={14} /> },
-        { index: 2, name: 'Grimoire', title: 'Skills Grimoire', icon: <Sparkles size={14} /> },
-        { index: 3, name: 'Codex', title: 'Projects Codex', icon: <Award size={14} /> },
-        { index: 4, name: 'Courier', title: "Courier's Guild", icon: <Feather size={14} /> },
-    ];
+const FOCUS_RING =
+  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600';
 
-    const handleNavClick = (e, index) => {
-        e.preventDefault();
-        setMobileMenuOpen(false);
-        if (!isCoverOpen) {
-            openCover();
-        }
-        goToSpread(index);
+// Example output: "8:43am · 7 November, 2026"
+const formatTime = (date) => {
+  const hours = date.getHours();
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  const period = hours >= 12 ? 'pm' : 'am';
+
+  return `${hours % 12 || 12}:${minutes}${period} · ${date.getDate()} ${MONTH_FORMAT.format(date)}, ${date.getFullYear()}`;
+};
+
+// Owns its own state, so a clock tick never re-renders the whole navbar.
+const LocalTime = ({ className }) => {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    let timeoutId;
+
+    // Update once per minute, on the minute boundary.
+    const tick = () => {
+      clearTimeout(timeoutId);
+      setNow(new Date());
+      timeoutId = setTimeout(tick, 60_000 - (Date.now() % 60_000));
     };
 
-    if (!isCoverOpen) return null;
+    tick();
+    // Timers can lag in background tabs, so resync when the tab returns.
+    document.addEventListener('visibilitychange', tick);
 
-    return (
-        <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 pointer-events-auto">
-            <div className={`mx-auto max-w-[1380px] px-3 sm:px-6 lg:px-8 transition-all duration-300 ${scrolled ? 'pt-1.5' : 'pt-2 sm:pt-3'}`}>
-                <div className="flex items-center justify-between bg-leather-shell/95 dark:bg-[#120e0b]/95 backdrop-blur-md border border-parchment-border/40 dark:border-gold-border/30 rounded-2xl px-3.5 sm:px-5 py-2 sm:py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
-                    
-                    {/* Antique Crest Logo */}
-                    <button 
-                        onClick={(e) => handleNavClick(e, 0)}
-                        className="flex items-center gap-3 group text-left cursor-pointer"
-                        title="Return to Prologue (Frontispiece)"
-                    >
-                        <div className="wax-seal w-9 h-9 sm:w-10 sm:h-10 rounded-full font-cinzel-dec font-bold text-base sm:text-lg text-white shadow-md group-hover:scale-105 transition-transform">
-                            A
-                        </div>
-                        <div className="flex flex-col">
-                            <span className="font-cinzel text-base sm:text-lg font-black tracking-wider text-parchment-sheet dark:text-ink-primary group-hover:text-gold-foil transition-colors">
-                                Aniket Gawade
-                            </span>
-                            <span className="font-serif text-[10px] sm:text-[11px] tracking-widest text-parchment-border dark:text-ink-faded uppercase">
-                                Grimoire Codex • 2026
-                            </span>
-                        </div>
-                    </button>
+    return () => {
+      clearTimeout(timeoutId);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, []);
 
-                    {/* Ribbon Bookmarks Navigation (Desktop) */}
-                    <nav className="hidden lg:flex items-center gap-1.5" aria-label="Book Chapters">
-                        {chapters.map((chapter) => {
-                            const isActive = isCoverOpen && currentSpread === chapter.index;
-                            return (
-                                <button
-                                    key={chapter.name}
-                                    onClick={(e) => handleNavClick(e, chapter.index)}
-                                    disabled={isFlipping}
-                                    className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-cinzel text-xs font-semibold tracking-wider transition-all duration-200 cursor-pointer ${
-                                        isActive
-                                            ? 'bg-gold-foil/25 text-gold-light border border-gold-foil/60 shadow-sm'
-                                            : 'text-parchment-sheet/80 dark:text-ink-secondary hover:text-parchment-sheet dark:hover:text-ink-primary hover:bg-parchment-sheet/10 dark:hover:bg-gold-border/10'
-                                    }`}
-                                >
-                                    <span className={isActive ? 'text-gold-foil' : 'opacity-60 group-hover:opacity-100 group-hover:text-gold-foil'}>
-                                        {chapter.icon}
-                                    </span>
-                                    <span>{chapter.name}</span>
-                                </button>
-                            );
-                        })}
-                    </nav>
+  return (
+    <time dateTime={now.toISOString()} className={className}>
+      {formatTime(now)}
+    </time>
+  );
+};
 
-                    {/* Right Tools: TOC Drawer, Candlelight Toggle & Sealed Resume */}
-                    <div className="hidden md:flex items-center gap-2.5">
-                        
-                        {/* Table of Contents Button */}
-                        <button
-                            onClick={toggleToc}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-parchment-border/30 dark:border-gold-border/40 text-parchment-sheet dark:text-ink-primary hover:border-gold-foil bg-parchment-sheet/5 hover:bg-gold-foil/10 transition-all font-cinzel text-xs font-semibold cursor-pointer"
-                            title="Open Table of Contents"
-                        >
-                            <ListOrdered size={14} className="text-gold-foil" />
-                            <span>Contents</span>
-                        </button>
+const ResumeLink = ({ className, iconSize = 13 }) => (
+  <a
+    href={resumePdf}
+    download={RESUME_FILE_NAME}
+    className={`items-center gap-1.5 ${FOCUS_RING} ${className}`}
+  >
+    Resume
+    <Download size={iconSize} aria-hidden="true" />
+  </a>
+);
 
-                        {/* Candlelight / Grimoire Theme Switcher */}
-                        <button
-                            onClick={toggleTheme}
-                            className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-parchment-border/30 dark:border-gold-border/40 text-parchment-sheet dark:text-ink-primary hover:border-gold-foil bg-parchment-sheet/5 hover:bg-gold-foil/10 transition-all font-cinzel text-xs font-semibold cursor-pointer"
-                            title={theme === 'dark' ? "Kindle Daylight Parchment" : "Extinguish to Dark Grimoire"}
-                        >
-                            {theme === 'dark' ? (
-                                <>
-                                    <Flame size={15} className="text-yellow-400 animate-pulse" />
-                                    <span>Parchment</span>
-                                </>
-                            ) : (
-                                <>
-                                    <Moon size={15} className="text-blue-300" />
-                                    <span>Grimoire</span>
-                                </>
-                            )}
-                        </button>
+const useScrolled = (threshold) => {
+  const [scrolled, setScrolled] = useState(false);
 
-                        {/* Close Book Action (if open) */}
-                        {isCoverOpen && (
-                            <button
-                                onClick={closeCover}
-                                className="p-2 rounded-xl border border-parchment-border/30 text-parchment-sheet dark:text-ink-secondary hover:text-gold-foil hover:border-gold-foil transition-all cursor-pointer"
-                                title="Close Book to Cover"
-                                aria-label="Close Book Cover"
-                            >
-                                <Lock size={14} />
-                            </button>
-                        )}
+  useEffect(() => {
+    // React skips the re-render when the boolean has not changed.
+    const handleScroll = () => setScrolled(window.scrollY > threshold);
 
-                        {/* Wax Sealed Resume Button */}
-                        <a
-                            href={ResumePDF}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            download="Aniket_Gawade_Resume.pdf"
-                            className="wax-seal px-4 py-1.5 rounded-full text-white font-cinzel text-xs font-bold tracking-wider flex items-center gap-1.5 shadow-lg hover:scale-105 transition-transform"
-                        >
-                            <Download size={13} />
-                            <span>Resume</span>
-                        </a>
-                    </div>
+    handleScroll(); // handles reloads and deep links that start mid-page
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [threshold]);
 
-                    {/* Mobile Controls */}
-                    <div className="flex lg:hidden items-center gap-2">
-                        <button
-                            onClick={toggleToc}
-                            className="p-2 rounded-lg border border-parchment-border/30 text-parchment-sheet dark:text-ink-primary cursor-pointer"
-                            aria-label="Table of Contents"
-                            title="Table of Contents"
-                        >
-                            <ListOrdered size={16} className="text-gold-foil" />
-                        </button>
-                        <button
-                            onClick={toggleTheme}
-                            className="p-2 rounded-lg border border-parchment-border/30 text-parchment-sheet dark:text-ink-primary cursor-pointer"
-                            aria-label="Toggle Theme"
-                        >
-                            {theme === 'dark' ? <Flame size={16} className="text-yellow-400" /> : <Moon size={16} className="text-blue-300" />}
-                        </button>
-                        <button
-                            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                            className="p-2 rounded-lg border border-parchment-border/30 text-parchment-sheet dark:text-ink-primary cursor-pointer"
-                            aria-label="Toggle navigation"
-                        >
-                            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-                        </button>
-                    </div>
+  return scrolled;
+};
 
-                </div>
+const Navbar = () => {
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const scrolled = useScrolled(SCROLL_THRESHOLD);
+  const headerRef = useRef(null);
+  const menuButtonRef = useRef(null);
 
-                {/* Mobile Dropdown Menu */}
-                {mobileMenuOpen && (
-                    <div className="lg:hidden mt-2 p-4 rounded-2xl bg-leather-shell/98 dark:bg-[#120e0b]/98 border border-parchment-border/40 backdrop-blur-xl shadow-2xl space-y-2 animate-in fade-in slide-in-from-top-2">
-                        {chapters.map((chapter) => {
-                            const isActive = isCoverOpen && currentSpread === chapter.index;
-                            return (
-                                <button
-                                    key={chapter.name}
-                                    onClick={(e) => handleNavClick(e, chapter.index)}
-                                    className={`w-full flex items-center justify-between p-2.5 rounded-xl font-cinzel text-sm text-left cursor-pointer transition-all ${
-                                        isActive
-                                            ? 'bg-gold-foil/25 text-gold-light font-bold border border-gold-foil/40'
-                                            : 'text-parchment-sheet/90 dark:text-ink-primary hover:bg-gold-foil/15'
-                                    }`}
-                                >
-                                    <div className="flex items-center gap-3">
-                                        <span className="text-gold-foil">{chapter.icon}</span>
-                                        <span>{chapter.name}</span>
-                                    </div>
-                                    <div className="flex items-center gap-1 font-serif text-xs opacity-60 text-parchment-border">
-                                        <span>{chapter.title}</span>
-                                        <ChevronRight size={14} />
-                                    </div>
-                                </button>
-                            );
-                        })}
+  const closeMenu = () => setMenuOpen(false);
 
-                        {isCoverOpen && (
-                            <button
-                                onClick={() => { setMobileMenuOpen(false); closeCover(); }}
-                                className="w-full flex items-center justify-between p-2.5 rounded-xl font-cinzel text-sm text-ink-faded hover:text-gold-foil border border-parchment-border/30 cursor-pointer"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <Lock size={15} />
-                                    <span>Close Book Cover</span>
-                                </div>
-                            </button>
-                        )}
+  // While the menu is open: close on Escape, outside click, or resize to desktop.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
 
-                        <div className="pt-2 border-t border-parchment-border/20 flex justify-center">
-                            <a
-                                href={ResumePDF}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                download="Aniket_Gawade_Resume.pdf"
-                                className="wax-seal w-full py-2.5 rounded-xl text-white font-cinzel text-xs font-bold tracking-wider flex items-center justify-center gap-2"
-                            >
-                                <Download size={14} />
-                                <span>Download Sealed Resume</span>
-                            </a>
-                        </div>
-                    </div>
-                )}
-            </div>
-        </header>
-    );
+    const media = window.matchMedia(DESKTOP_QUERY);
+
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const handlePointerDown = (event) => {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+    };
+    const handleBreakpoint = (event) => {
+      if (event.matches) setMenuOpen(false);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    media.addEventListener('change', handleBreakpoint);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+      media.removeEventListener('change', handleBreakpoint);
+    };
+  }, [menuOpen]);
+
+  const solid = scrolled || menuOpen;
+
+  return (
+    <header
+      ref={headerRef}
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-300 motion-reduce:transition-none ${solid
+          ? 'bg-[#F6F4EE]/90 dark:bg-[#121110]/90 backdrop-blur-md border-black/8 dark:border-white/8 py-3.5 shadow-xs'
+          : 'bg-transparent border-transparent py-5 sm:py-6'
+        }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className={`flex items-center gap-2 text-base sm:text-lg font-black tracking-tight text-[#141413] dark:text-[#F4F1EA] hover:opacity-80 transition-opacity ${FOCUS_RING}`}
+        >
+          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+          Aniket Gawade
+        </Link>
+
+        <nav
+          aria-label="Main"
+          className="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#292524] dark:text-[#D6D3D1]"
+        >
+          {NAV_LINKS.map(({ name, to }) => {
+            const isActive = pathname === to;
+            return (
+              <Link
+                key={to}
+                to={to}
+                aria-current={isActive ? 'page' : undefined}
+                className={`group relative py-1 transition-colors hover:text-black dark:hover:text-white ${
+                  isActive ? 'text-black dark:text-white font-semibold' : ''
+                } ${FOCUS_RING}`}
+              >
+                {name}
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-0 left-0 h-[1.5px] bg-[#141413] dark:bg-white transition-all duration-200 motion-reduce:transition-none ${
+                    isActive ? 'w-full' : 'w-0 group-hover:w-full group-focus-visible:w-full'
+                  }`}
+                />
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right padding leaves room for a floating control (e.g. theme toggle) */}
+        <div className="hidden md:flex items-center gap-5 pr-14 sm:pr-18">
+          <div className="hidden lg:flex items-center gap-1.5 rounded-full border border-black/8 dark:border-white/8 bg-black/[0.04] dark:bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs">
+            <span className="text-[#6B645F] dark:text-[#8C867E]">Local time</span>
+            <LocalTime className="font-semibold tabular-nums text-[#1C1917] dark:text-[#F5F5F4]" />
+          </div>
+
+          <ResumeLink className="flex rounded-full border border-black/20 dark:border-white/20 px-3.5 py-1.5 text-xs font-semibold text-[#141413] dark:text-[#F4F1EA] transition-colors hover:bg-[#141413] hover:text-white dark:hover:bg-white dark:hover:text-black" />
+        </div>
+
+        <div className="flex md:hidden pr-12">
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className={`rounded-lg bg-black/5 dark:bg-white/5 p-2.5 text-[#141413] dark:text-[#F4F1EA] transition-colors hover:bg-black/10 dark:hover:bg-white/10 ${FOCUS_RING}`}
+          >
+            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Always in the DOM so aria-controls stays valid */}
+      <div
+        id="mobile-menu"
+        hidden={!menuOpen}
+        className="md:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto px-6 pt-5 pb-2 animate-in fade-in slide-in-from-top-2 motion-reduce:animate-none"
+      >
+        <nav aria-label="Mobile" className="flex flex-col text-base font-medium">
+          {NAV_LINKS.map(({ name, to }) => {
+            const isActive = pathname === to;
+            return (
+              <Link
+                key={to}
+                to={to}
+                onClick={closeMenu}
+                aria-current={isActive ? 'page' : undefined}
+                className={`border-b border-black/5 dark:border-white/5 py-3 transition-colors hover:text-blue-600 ${
+                  isActive ? 'text-blue-600 dark:text-blue-400 font-semibold' : 'text-[#141413] dark:text-[#F4F1EA]'
+                } ${FOCUS_RING}`}
+              >
+                {name}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 py-3 font-mono text-xs text-[#57534E] dark:text-[#A3A09A]">
+          <LocalTime />
+          <ResumeLink iconSize={12} className="flex py-2 font-bold text-blue-600 dark:text-blue-400" />
+        </div>
+      </div>
+    </header>
+  );
 };
 
 export default Navbar;

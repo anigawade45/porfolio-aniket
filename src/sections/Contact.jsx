@@ -1,198 +1,177 @@
-import React from 'react';
-import { Mail, MessageCircle, Phone, Github, Linkedin, Code2, Instagram, Globe, ExternalLink } from 'lucide-react';
-import BookSpread from '../components/BookSpread';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowUp } from 'lucide-react';
 
-const socialLinks = [
-    {
-        name: 'GitHub Profile',
-        icon: <Github size={17} />,
-        url: 'https://github.com/anigawade45',
-        label: 'github.com/anigawade45',
-    },
-    {
-        name: 'LinkedIn Network',
-        icon: <Linkedin size={17} />,
-        url: 'https://www.linkedin.com/in/aniket-gawade-5095b52b2/',
-        label: 'linkedin.com/in/aniket-gawade',
-    },
-    {
-        name: 'LeetCode Profile',
-        icon: <Code2 size={17} />,
-        url: 'https://leetcode.com/u/anigawade45/',
-        label: '700+ Problems Solved',
-    },
-    {
-        name: 'Instagram',
-        icon: <Instagram size={17} />,
-        url: 'https://www.instagram.com/ani_gawade_45/',
-        label: '@ani_gawade_45',
-    }
-];
+const EMAIL = 'anigawade05@gmail.com';
 
-export const ContactLeft = () => {
-    return (
-        <div className="space-y-3.5 sm:space-y-4">
-            <div>
-                <span className="text-gold-foil font-cinzel font-bold text-[10px] sm:text-xs tracking-[2.5px] uppercase block mb-0.5">
-                    Chapter IV • Contact & Connect
-                </span>
-                <h2 className="font-cinzel text-xl sm:text-2xl lg:text-3xl font-black text-ink-primary leading-tight">
-                    Get In <br />
-                    <span className="gold-foil-text font-cinzel-dec">Touch.</span>
-                </h2>
-                <p className="font-serif italic text-[11px] sm:text-xs text-ink-secondary mt-0.5">
-                    Open to full-time Software Engineer roles, internships, and project collaborations.
-                </p>
-            </div>
-
-            {/* Direct Channels */}
-            <div className="space-y-2.5">
-                {/* Email */}
-                <a
-                    href="mailto:anigawade05@gmail.com"
-                    className="parchment-card p-3 rounded-xl border border-parchment-border hover:border-gold-foil transition-all flex items-center justify-between group block"
-                >
-                    <div className="flex items-center gap-2.5">
-                        <div className="wax-seal w-9 h-9 rounded-lg text-white shrink-0 shadow-sm flex items-center justify-center">
-                            <Mail size={16} />
-                        </div>
-                        <div>
-                            <span className="font-cinzel text-[8.5px] uppercase tracking-wider text-ink-faded font-bold block">
-                                Email Address
-                            </span>
-                            <span className="font-cinzel text-xs font-bold text-ink-primary group-hover:text-gold-foil transition-colors">
-                                anigawade05@gmail.com
-                            </span>
-                        </div>
-                    </div>
-                    <ExternalLink size={14} className="text-ink-faded group-hover:text-gold-foil transition-colors" />
-                </a>
-
-                {/* WhatsApp */}
-                <a
-                    href="https://wa.me/918830837435"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="parchment-card p-3 rounded-xl border border-parchment-border hover:border-gold-foil transition-all flex items-center justify-between group block"
-                >
-                    <div className="flex items-center gap-2.5">
-                        <div className="wax-seal w-9 h-9 rounded-lg text-white shrink-0 shadow-sm flex items-center justify-center">
-                            <MessageCircle size={16} />
-                        </div>
-                        <div>
-                            <span className="font-cinzel text-[8.5px] uppercase tracking-wider text-ink-faded font-bold block">
-                                WhatsApp Direct
-                            </span>
-                            <span className="font-cinzel text-xs font-bold text-ink-primary group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                                +91 8830837435
-                            </span>
-                        </div>
-                    </div>
-                    <ExternalLink size={14} className="text-ink-faded group-hover:text-gold-foil transition-colors" />
-                </a>
-
-                {/* Phone */}
-                <a
-                    href="tel:8830837435"
-                    className="parchment-card p-3 rounded-xl border border-parchment-border hover:border-gold-foil transition-all flex items-center justify-between group block"
-                >
-                    <div className="flex items-center gap-2.5">
-                        <div className="wax-seal w-9 h-9 rounded-lg text-white shrink-0 shadow-sm flex items-center justify-center">
-                            <Phone size={16} />
-                        </div>
-                        <div>
-                            <span className="font-cinzel text-[8.5px] uppercase tracking-wider text-ink-faded font-bold block">
-                                Mobile / Phone
-                            </span>
-                            <span className="font-cinzel text-xs font-bold text-ink-primary group-hover:text-gold-foil transition-colors">
-                                +91 8830837435
-                            </span>
-                        </div>
-                    </div>
-                    <ExternalLink size={14} className="text-ink-faded group-hover:text-gold-foil transition-colors" />
-                </a>
-            </div>
-        </div>
-    );
+const formatTime = () => {
+  const now = new Date();
+  const h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const ampm = h >= 12 ? 'pm' : 'am';
+  return `${h % 12 || 12}:${m}${ampm}`;
 };
 
-export const ContactRight = () => {
-    return (
-        <div className="space-y-3">
-            <div className="border-b border-parchment-border/60 pb-1.5">
-                <span className="font-cinzel text-xs uppercase tracking-widest text-gold-foil font-bold block">
-                    Profiles & Social Networks
-                </span>
-                <p className="font-serif italic text-[11px] text-ink-secondary">
-                    Follow algorithmic problem-solving, open-source repositories, and professional updates.
-                </p>
-            </div>
+export const Contact = () => {
+  const [timeStr, setTimeStr] = useState(() => formatTime());
 
-            {/* Social Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {socialLinks.map((social) => (
-                    <a
-                        key={social.name}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="parchment-card p-2.5 rounded-xl border border-parchment-border/80 hover:border-gold-foil transition-all flex items-center gap-2 group"
-                    >
-                        <div className="p-1.5 rounded-lg bg-parchment-sheet border border-parchment-border text-gold-foil group-hover:scale-105 transition-transform">
-                            {social.icon}
-                        </div>
-                        <div className="min-w-0">
-                            <span className="font-cinzel text-[11.5px] font-bold text-ink-primary block group-hover:text-gold-foil truncate">
-                                {social.name}
-                            </span>
-                            <span className="font-serif text-[9.5px] text-ink-faded block truncate">
-                                {social.label}
-                            </span>
-                        </div>
-                    </a>
-                ))}
-            </div>
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeStr(formatTime());
+    }, 1000 * 30);
+    return () => clearInterval(timer);
+  }, []);
 
-            {/* Location & Availability Card */}
-            <div className="parchment-card p-3 rounded-xl border border-parchment-border/80 space-y-2">
-                <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 font-cinzel text-xs font-bold text-ink-primary">
-                        <Globe size={14} className="text-gold-foil" />
-                        <span>Location & Availability</span>
-                    </div>
-                    <span className="wax-seal px-2 py-0.2 rounded-full text-[8.5px] font-cinzel text-white">
-                        Available Now
-                    </span>
-                </div>
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-                <div className="grid grid-cols-2 gap-2 font-serif text-xs">
-                    <div>
-                        <span className="font-cinzel text-[8.5px] text-ink-faded uppercase font-bold block">Location</span>
-                        <strong className="text-ink-primary font-serif text-xs sm:text-sm">Sawantwadi, India 🇮🇳</strong>
-                    </div>
-                    <div>
-                        <span className="font-cinzel text-[8.5px] text-ink-faded uppercase font-bold block">Response Time</span>
-                        <strong className="text-ink-primary font-serif text-xs sm:text-sm">&lt; 24 Hours</strong>
-                    </div>
-                </div>
-            </div>
+  return (
+    <footer
+      id="contact"
+      className="relative z-10 mt-8 rounded-t-[28px] sm:rounded-t-[40px] bg-[#141312] text-[#f0ece6] px-6 sm:px-12 lg:px-24 pt-16 sm:pt-24 pb-8 sm:pb-10"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Top CTA Block */}
+        <div className="space-y-6 sm:space-y-7 pb-16 sm:pb-24">
+          {/* Status Eyebrow */}
+          <div className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-[#a39f98]">
+            <span className="relative flex h-2.5 w-2.5 items-center justify-center">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[#8aa67d]/40" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#9ab88b]" />
+            </span>
+            <span>Available for new work</span>
+          </div>
+
+          {/* Massive Two-Line Headline */}
+          <h2 className="text-[clamp(2.4rem,6.4vw,5.2rem)] font-extrabold tracking-[-0.04em] leading-[1.02]">
+            <span className="block text-[#ece7e1]">Need something built?</span>
+            <span className="block text-[#6d6b68]">Let&apos;s make it happen.</span>
+          </h2>
+
+          {/* Short Subtitle */}
+          <p className="text-sm sm:text-[15.5px] leading-relaxed text-[#a8a49e] max-w-md">
+            I&apos;m available for full-time roles and freelance work: full-stack apps,
+            backend systems, and AI products. Tell me what you need and I&apos;ll get
+            back to you within a day.
+          </p>
+
+          {/* Action Pills */}
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="group inline-flex items-center gap-3 rounded-full bg-[#efeae3] hover:bg-white text-[#141312] pl-6 pr-2 py-2 text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <span>Hire me</span>
+              <span className="w-8 h-8 rounded-full bg-[#141312] text-[#efeae3] flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+                <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </a>
+
+            <Link
+              to="/projects"
+              className="inline-flex items-center justify-center rounded-full border border-white/18 bg-transparent hover:bg-white/[0.06] hover:border-white/30 text-[#e8e3dc] px-6 h-12 text-sm font-medium transition-all duration-200 cursor-pointer"
+            >
+              See my work
+            </Link>
+          </div>
         </div>
-    );
-};
 
-const Contact = () => {
-    return (
-        <BookSpread
-            id="contact"
-            chapterNumber="Chapter IV"
-            chapterTitle="Contact & Connect"
-            leftContent={<ContactLeft />}
-            rightContent={<ContactRight />}
-            leftPageNumber="Page 9"
-            rightPageNumber="Page 10"
-        />
-    );
+        {/* Hairline Divider & 3-Column Footer Links */}
+        <div className="pt-10 pb-12 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* WORK Column */}
+          <div className="lg:col-span-6 space-y-4">
+            <span className="block font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#7d7973]">
+              Work
+            </span>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-sm font-medium text-[#e5dfd7]">
+              {[
+                { label: 'Technical Skills', to: '/skills' },
+                { label: 'Achievements & Certs', to: '/achievements' },
+                { label: 'Featured Projects', to: '/projects' },
+                { label: 'Social Accounts', to: '/social' }
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    className="hover:text-white transition-colors cursor-pointer text-left"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* NAVIGATE Column */}
+          <div className="lg:col-span-3 space-y-4">
+            <span className="block font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#7d7973]">
+              Navigate
+            </span>
+            <ul className="space-y-2.5 text-sm font-medium text-[#e5dfd7]">
+              <li>
+                <Link
+                  to="/"
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/story"
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  My story
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* STATUS Column */}
+          <div className="lg:col-span-3 space-y-4">
+            <span className="block font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#7d7973]">
+              Status
+            </span>
+            <ul className="space-y-2.5 text-sm font-medium text-[#e5dfd7]">
+              <li>Available for work</li>
+              <li>Remote-first, worldwide</li>
+              <li className="tabular-nums text-[#cfcac2]">Local time {timeStr}</li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Copyright Strip */}
+        <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11.5px] text-[#8d8882]">
+          <span>© 2026 Aniket Gawade. Designed and built by Aniket.</span>
+
+          <a
+            href={`mailto:${EMAIL}`}
+            className="underline underline-offset-4 hover:text-[#f0ece6] transition-colors"
+          >
+            {EMAIL}
+          </a>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1 hover:text-[#f0ece6] transition-colors cursor-pointer"
+          >
+            <span>Back to top</span>
+            <ArrowUp size={12} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
 };
 
 export default Contact;
-

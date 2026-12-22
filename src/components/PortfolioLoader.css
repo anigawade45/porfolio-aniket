@@ -1,0 +1,185 @@
+/* =========================================================
+   STAGGERED PILL DECK PORTFOLIO PRELOADER (000 -> 100)
+   Exact match to Rishi Thakor's opening loader
+   ========================================================= */
+
+.pf-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 34px) clamp(20px, 3.4vw, 44px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 42%, rgba(92, 68, 56, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 28% 36% at 0% 72%, rgba(128, 76, 40, 0.22) 0%, transparent 70%),
+    #0e0b0a;
+  color: #f3ede7;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pf-loader.is-leaving {
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+
+/* Top bar */
+.pf-loader__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.pf-loader__brand {
+  color: rgba(243, 237, 231, 0.92);
+  font-weight: 600;
+}
+
+.pf-loader__brand span {
+  color: rgba(243, 237, 231, 0.45);
+  font-weight: 400;
+}
+
+.pf-loader__tags {
+  color: rgba(243, 237, 231, 0.7);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .pf-loader__tags {
+    display: none;
+  }
+}
+
+/* Center Stacked Rounded Pill Deck */
+.pf-loader__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-loader__stack {
+  position: relative;
+  width: clamp(260px, 23vw, 315px);
+  display: flex;
+  flex-direction: column;
+}
+
+.pf-loader__pill {
+  position: relative;
+  width: 100%;
+  height: clamp(66px, 9.2vh, 80px);
+  margin-top: clamp(-32px, -3.4vh, -26px);
+  border-radius: 999px;
+  display: flex;
+  align-items: flex-start;
+  padding: 13px 26px 0;
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(12.5px, 1vw, 13.5px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.2),
+    0 12px 28px -10px rgba(0, 0, 0, 0.65);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.pf-loader__pill:first-child {
+  margin-top: 0;
+}
+
+.pf-loader__pill:last-child {
+  height: clamp(74px, 10.6vh, 92px);
+}
+
+.pf-loader__pill.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.95);
+}
+
+.pf-loader__pill.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Ghost outline slot shown at bottom while final pill glides in */
+.pf-loader__ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(74px, 10.6vh, 92px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* Bottom bar: giant 000->100 counter & razor-thin progress line */
+.pf-loader__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.pf-loader__counter-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pf-loader__kicker {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(243, 237, 231, 0.5);
+}
+
+.pf-loader__num {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(46px, 6.2vw, 76px);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #f3ede7;
+}
+
+.pf-loader__bar {
+  width: clamp(110px, 14vw, 190px);
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.pf-loader__bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(243, 237, 231, 0.55), #f5d89e);
+  transition: transform 0.08s linear;
+}
