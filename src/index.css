@@ -456,7 +456,7 @@ html.dark .pill__badge {
   position: relative;
   background: var(--wall, #DAD4CF);
   color: var(--foreground, #1A1818);
-  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-top: clamp(2.75rem, 6vw, 6.5rem);
   padding-bottom: 0;
   overflow: hidden;
   transition: background 0.4s ease, color 0.4s ease;
@@ -466,11 +466,11 @@ html.dark .pill__badge {
   font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1;
+  line-height: 1.04;
   color: var(--foreground, #1A1818);
-  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  font-size: clamp(1.85rem, 5.2vw, 4.25rem);
   text-align: center;
-  margin: 0 0 clamp(2.5rem, 5vw, 4.5rem) 0;
+  margin: 0 0 clamp(1.75rem, 4.5vw, 4rem) 0;
   padding: 0 1rem;
   transition: color 0.4s ease;
 }
@@ -482,7 +482,7 @@ html.dark .pill__badge {
 }
 
 .doors__row {
-  --gap: clamp(1.25rem, 2.5vw, 3rem);
+  --gap: clamp(1rem, 2.5vw, 3rem);
   position: relative;
   z-index: 2;
   display: grid;
@@ -492,22 +492,62 @@ html.dark .pill__badge {
   width: 100%;
   max-width: 82rem;
   margin: 0 auto;
+  padding-inline: clamp(0.75rem, 3vw, 2rem);
 }
 
 @media (max-width: 1024px) {
   .doors__row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-    max-width: 42rem;
+    gap: 1.5rem 1.75rem;
+    max-width: 38rem;
   }
 }
 
-@media (max-width: 640px) {
-  .doors__row {
-    grid-template-columns: 1fr;
-    max-width: 18rem;
-    margin: 0 auto;
-    gap: 2.5rem;
+@media (max-width: 767px) {
+  .doors-section--mobile-track {
+    height: 340svh;
+    padding-top: 0;
+    overflow: visible;
+  }
+
+  .doors-section--mobile-track.through {
+    overflow: visible;
+  }
+
+  .doors-mobile-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding-top: 4.75rem;
+  }
+
+  .doors-mobile-sticky .doors-paint-title {
+    text-align: left;
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+    margin: 0 0 0.75rem 0;
+    padding: 0 1.25rem;
+  }
+
+  .doors-mobile-row {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 14vw;
+    width: max-content;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-inline: 22vw !important;
+    will-change: transform;
+  }
+
+  .doors-mobile-row .doors__unit {
+    width: 56vw;
+    max-width: 245px;
+    flex: none;
   }
 }
 
@@ -640,7 +680,7 @@ html.dark .doors__floor::before {
   background:
     linear-gradient(90deg, rgba(0, 0, 0, .08), rgba(255, 255, 255, .7) 3cqi, transparent 6cqi, transparent calc(100% - 6cqi), rgba(0, 0, 0, .08)),
     linear-gradient(180deg, rgba(255, 255, 255, .9), transparent 30%),
-    var(--casing, #FFFFFF);
+    #f6f4f0;
   box-shadow:
     inset 0 0 0 1.1cqi rgba(255, 255, 255, .95),
     inset 0 0 0 1.5cqi rgba(0, 0, 0, .05),
@@ -659,10 +699,10 @@ html.dark .doors__floor::before {
   bottom: 0;
   height: 11cqi;
   z-index: 1;
-  background: var(--casing, #FFFFFF);
+  background: #f4f1ed;
   -webkit-mask: linear-gradient(90deg, #000 0 8.5cqi, transparent 8.5cqi calc(100% - 8.5cqi), #000 calc(100% - 8.5cqi));
   mask: linear-gradient(90deg, #000 0 8.5cqi, transparent 8.5cqi calc(100% - 8.5cqi), #000 calc(100% - 8.5cqi));
-  box-shadow: inset 0 .5cqi 0 rgba(255, 255, 255, .85), inset 0 1cqi 0 rgba(0, 0, 0, .06);
+  box-shadow: inset 0 .5cqi 0 rgba(255, 255, 255, .95), inset 0 1cqi 0 rgba(0, 0, 0, .06);
   transition: background 0.4s ease;
 }
 
@@ -685,7 +725,7 @@ html.dark .casing {
   background:
     linear-gradient(90deg, rgba(0, 0, 0, .32), rgba(255, 255, 255, .04) 3cqi, transparent 6cqi, transparent calc(100% - 6cqi), rgba(0, 0, 0, .38)),
     linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 30%),
-    var(--casing, #23211f);
+    #1c1a19;
   box-shadow:
     inset 0 0 0 1.1cqi rgba(255, 255, 255, .06),
     inset 0 0 0 1.5cqi rgba(0, 0, 0, .3),
@@ -697,8 +737,8 @@ html.dark .casing {
 
 html[data-mode="dark"] .casing::before,
 html.dark .casing::before {
-  background: var(--casing, #23211f);
-  box-shadow: inset 0 .5cqi 0 rgba(255, 255, 255, .06), inset 0 1cqi 0 rgba(0, 0, 0, .35);
+  background: #141312;
+  box-shadow: inset 0 .5cqi 0 rgba(255, 255, 255, .07), inset 0 1cqi 0 rgba(0, 0, 0, .45);
 }
 
 html[data-mode="dark"] .casing::after,
@@ -745,7 +785,7 @@ html.dark .casing::after {
   transform-style: preserve-3d;
   border-radius: 42.5cqi 42.5cqi 0 0;
   box-shadow: inset 0 0 0 .3cqi rgba(0, 0, 0, .3), inset .6cqi 0 0 rgba(255, 255, 255, .06);
-  transition: transform .55s cubic-bezier(.16, 1, 0.3, 1), box-shadow .55s ease;
+  transition: box-shadow .55s ease;
   will-change: transform;
 }
 
@@ -1511,15 +1551,60 @@ html.dark .story__when {
   }
 
   .story__clock {
-    position: relative;
+    position: sticky;
+    top: 3.75rem;
+    z-index: 20;
     height: auto;
-    padding-top: 3.5rem;
-    padding-bottom: 2rem;
+    padding: 0.9rem 1.25rem 0.85rem;
+    margin-inline: -1.25rem;
+    background: rgba(244, 241, 238, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26, 24, 24, 0.08);
+    box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.16);
+  }
+
+  html[data-mode="dark"] .story__clock,
+  html.dark .story__clock {
+    background: rgba(23, 21, 21, 0.94);
+    border-bottom-color: rgba(232, 228, 224, 0.09);
+    box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  .story__clock .eyebrow,
+  .story__clock .story__sub,
+  .story__clock .story__bg {
+    display: none;
+  }
+
+  .story__clock .story__h {
+    font-size: 1.35rem;
+    margin: 0 0 0.25rem;
+    line-height: 1.15;
+  }
+
+  .story__clock .story__yr {
+    font-size: 2.85rem;
+    line-height: 1;
+    margin: 0 0 0.2rem;
+  }
+
+  .story__clock .story__when {
+    font-size: 0.65rem;
+    margin: 0 0 0.45rem;
+  }
+
+  .story__clock .story__meter {
+    margin-top: 0;
   }
 
   .story__line {
-    padding-top: 2rem;
-    padding-bottom: 4rem;
+    padding-top: 1.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .story .ch {
+    padding-bottom: 2.75rem;
   }
 }
 
@@ -1929,14 +2014,26 @@ html.dark .window__mullion-h {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.1rem max(16px, env(safe-area-inset-right)) 1.1rem max(16px, env(safe-area-inset-left));
+  gap: 1rem;
+  padding: 0.75rem max(14px, env(safe-area-inset-right)) 0.75rem max(14px, env(safe-area-inset-left));
 }
 
 @media (min-width: 1024px) {
   .door-rn__in {
-    padding-inline: 4rem;
+    padding: 0.95rem 4rem;
+    gap: 1.5rem;
   }
+}
+
+.door-rn nav {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.door-rn nav::-webkit-scrollbar {
+  display: none;
 }
 
 .door-rn nav ul {
@@ -1944,21 +2041,33 @@ html.dark .window__mullion-h {
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 1.5rem;
+  gap: 1rem;
   white-space: nowrap;
 }
 
+@media (min-width: 768px) {
+  .door-rn nav ul {
+    gap: 1.5rem;
+  }
+}
+
 .door-rn nav button {
-  padding: 0;
+  padding: 0.25rem 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   opacity: 0.72;
   cursor: pointer;
   transition: opacity 0.2s, color 0.2s;
+}
+
+@media (min-width: 768px) {
+  .door-rn nav button {
+    font-size: 0.9375rem;
+  }
 }
 
 .door-rn nav button:hover {
@@ -1973,16 +2082,22 @@ html.dark .window__mullion-h {
 }
 
 .door-rn__clock {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.55rem 0.95rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   font-weight: 500;
   white-space: nowrap;
   background: rgba(255, 255, 255, 0.03);
+}
+
+@media (min-width: 960px) {
+  .door-rn__clock {
+    display: flex;
+  }
 }
 
 .door-rn__clock span {
@@ -2470,34 +2585,43 @@ html.dark .window__mullion-h {
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 18px;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
   max-width: 88rem;
   margin: 0 auto;
-  padding: 0 max(16px, env(safe-area-inset-right)) clamp(14px, 2.4vh, 24px) max(16px, env(safe-area-inset-left));
+  padding: 0.5rem max(14px, env(safe-area-inset-right)) clamp(10px, 2vh, 20px) max(14px, env(safe-area-inset-left));
 }
 
 @media (min-width: 1024px) {
   .door-w-foot {
     padding-inline: 4rem;
+    gap: 18px;
   }
 }
 
 .door-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 18px;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.05);
   color: #FFFFFF;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.25s, transform 0.2s, border-color 0.25s;
   white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .door-w-hint,
+  .door-w-bar {
+    display: none;
+  }
 }
 
 .door-chip:hover {
@@ -2536,21 +2660,59 @@ html.dark .window__mullion-h {
   color: #FFFFFF;
 }
 
-/* Walk-through Zoom Camera Transition on the Doors Section */
-.doors-section.through {
-  transition: transform 0.75s cubic-bezier(0.5, 0, 0.75, 1);
+/* Walk-through Zoom Camera Transition on the Doors Section (exact Rishi Thakor mechanism) */
+.doors-section.lift {
   will-change: transform;
+}
+
+.doors-section.through {
+  overflow: visible;
+  z-index: 60;
+  will-change: transform;
+}
+
+.doors-section.through::before,
+.doors-section.through::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55vw;
+  pointer-events: none;
+  background: inherit;
+}
+
+.doors-section.through::before {
+  right: 100%;
+}
+
+.doors-section.through::after {
+  left: 100%;
+}
+
+.doors-section.through .doors__floor {
+  box-shadow: -55vw 0 0 0 #d6cec4, 55vw 0 0 0 #d6cec4;
+}
+
+html[data-mode="dark"] .doors-section.through .doors__floor,
+html.dark .doors-section.through .doors__floor {
+  box-shadow: -55vw 0 0 0 #171514, 55vw 0 0 0 #171514;
+}
+
+/* Authentic brass latch depress when clicking a door */
+.doors__unit.press .handle__lever {
+  transform: rotate(-32deg);
 }
 
 /* Dark passage overlay during door zoom-through */
 .door-passage-overlay {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 55;
   background: #080807;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.45s ease;
 }
 
 .door-passage-overlay.active {

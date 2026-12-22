@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, ChevronDown } from 'lucide-react';
 import SpiralCalendar from '../components/SpiralCalendar';
-import profileImage from '../assets/Profile1.jpeg';
+import profileImage from '../assets/profile/Aniket_Gawade_Profile.jpeg';
 
 // The 3D modal is downloaded only when someone wants it
 const loadAbilityCard = () => import('../components/AbilityCardModal');
@@ -52,10 +52,10 @@ const Hero = () => {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-between overflow-hidden px-6 pt-24 pb-8 sm:px-10 sm:pt-28"
+      className="relative mx-auto flex min-h-[86svh] sm:min-h-[92svh] max-w-7xl flex-col justify-between overflow-hidden px-5 pt-20 pb-6 sm:px-10 sm:pt-28 sm:pb-8"
     >
-      <div className="my-auto grid grid-cols-1 items-center gap-10 py-6 sm:py-10 lg:grid-cols-12 lg:gap-8">
-        <div className="flex flex-col items-start space-y-5 sm:space-y-6 lg:col-span-7">
+      <div className="my-auto grid grid-cols-1 items-center gap-7 py-4 sm:gap-10 sm:py-10 lg:grid-cols-12 lg:gap-8">
+        <div className="flex flex-col items-start space-y-4 sm:space-y-6 lg:col-span-7">
           <p className="flex items-center gap-2 text-xs font-medium tracking-wide text-[#57534E] sm:text-sm dark:text-[#A3A09A]">
             <span aria-hidden="true" className="font-bold text-[#141413] dark:text-[#F4F1EA]">▪</span>
             Full-Stack Engineer &amp; Problem Solver
@@ -93,7 +93,7 @@ const Hero = () => {
         </div>
 
         <div className="flex justify-center lg:col-span-5 lg:justify-end">
-          <div className="group relative w-full max-w-[340px] sm:max-w-[380px]">
+          <div className="group relative w-full max-w-[265px] sm:max-w-[340px] lg:max-w-[380px]">
             <div
               ref={portraitRef}
               onPointerEnter={handlePortraitEnter}
@@ -115,9 +115,8 @@ const Hero = () => {
               {/* Full-color portrait revealed smoothly around the mouse cursor */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:hidden ${
-                  isPortraitHovered ? 'opacity-100' : 'opacity-0'
-                }`}
+                className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out motion-reduce:hidden ${isPortraitHovered ? 'opacity-100' : 'opacity-0'
+                  }`}
                 style={{
                   maskImage:
                     'radial-gradient(circle 130px at var(--mx, -200px) var(--my, -200px), #000 0%, #000 42%, rgba(0, 0, 0, 0.45) 70%, transparent 100%)',

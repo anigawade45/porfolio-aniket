@@ -13,6 +13,7 @@ import { ROUTE_TO_DOOR, SECTION_ROUTES } from './lib/routes';
 function PortfolioShell() {
   const location = useLocation();
   const lenisRef = useRef(null);
+  const prevPathRef = useRef(location.pathname);
   const [showLoader, setShowLoader] = useState(true);
   const handleLoaderFinish = useCallback(() => setShowLoader(false), []);
 
@@ -43,6 +44,15 @@ function PortfolioShell() {
 
   // Scroll smoothly to the matching section whenever a section route is visited
   useEffect(() => {
+    const prevPath = prevPathRef.current;
+    prevPathRef.current = location.pathname;
+
+    // Skip scrolling when backing out of a door room directly to /doors
+    // so the reverse zoom-out animation stays locked onto the exact doorway
+    if (ROUTE_TO_DOOR[prevPath] && location.pathname === '/doors') {
+      return;
+    }
+
     const sectionId = SECTION_ROUTES[location.pathname];
     if (!sectionId) return;
 

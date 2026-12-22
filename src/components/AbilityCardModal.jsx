@@ -1,7 +1,7 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
-import profileImage from '../assets/Profile1.jpeg';
+import profileImage from '../assets/profile/Aniket_Gawade_Profile.jpeg';
 import CardOrnamentSVG from './CardOrnamentSVG';
 import './AbilityCardModal.css';
 

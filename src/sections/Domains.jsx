@@ -1,6 +1,6 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Layers, Award, FolderGit2, Globe } from 'lucide-react';
+import { Layers, Award, FolderGit2, Globe, Check } from 'lucide-react';
 import DoorRoom from '../components/DoorRoom';
 import { DOOR_ROUTES } from '../lib/routes';
 
@@ -142,25 +142,184 @@ const DOMAIN_DOORS = [
   }
 ];
 
+// Spring physics helper matching Rishi Thakor's door hinge (tension: 120, friction: 14)
+const createSpring = (tension, friction, onUpdate) => {
+  let value = 0;
+  let velocity = 0;
+  let target = 0;
+  let raf = 0;
+  let last = 0;
+
+  const step = (now) => {
+    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    const force = (target - value) * tension;
+    velocity += (force - velocity * friction) * dt;
+    value += velocity * dt;
+    onUpdate(value);
+
+    if (Math.abs(target - value) > 0.001 || Math.abs(velocity) > 0.001) {
+      raf = requestAnimationFrame(step);
+    } else {
+      value = target;
+      velocity = 0;
+      onUpdate(value);
+      raf = 0;
+    }
+  };
+
+  return {
+    set(next) {
+      target = next;
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    },
+    snap(next) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      value = target = next;
+      velocity = 0;
+      onUpdate(value);
+    },
+    destroy() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  };
+};
+
+const DOOR_ANGLE_OPEN = 70; // Full inward swing angle in degrees
+const DOOR_ANGLE_PEEK = 8.5 / DOOR_ANGLE_OPEN; // Subtle hover crack inward
+
 export const Domains = ({ activeDoorId = null }) => {
   const navigate = useNavigate();
-  const [activeDoor, setActiveDoor] = useState(null);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [pressedDoor, setPressedDoor] = useState(null);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0, active: false });
   const [dinfoStyle, setDinfoStyle] = useState({});
   const [isZooming, setIsZooming] = useState(false);
-  const [apertureStyle, setApertureStyle] = useState(null);
-  const [lastClickedIdx, setLastClickedIdx] = useState(null);
+  const [isMobile, setIsMobile] = useState(
+    () => (typeof window !== 'undefined' ? window.innerWidth < 768 : false)
+  );
+  const [mobileIdx, setMobileIdx] = useState(0);
 
   const activeRoomDomain = activeDoorId
     ? DOMAIN_DOORS.find((door) => door.id === activeDoorId) || null
     : null;
 
   const wallRef = useRef(null);
+  const rowRef = useRef(null);
   const unitRefs = useRef([]);
+  const doorLeafRefs = useRef([]);
+  const springsRef = useRef([]);
   const dinfoRef = useRef(null);
   const sectionRef = useRef(null);
+  const walkRafRef = useRef(0);
+  const lastClickedIdxRef = useRef(null);
+  const lastTransformRef = useRef('');
+  const lastOriginRef = useRef('');
+  const activeDoorIdRef = useRef(activeDoorId);
+  const prevActiveDoorIdRef = useRef(activeDoorId);
+  const afterLeaveRef = useRef(null);
+  const isLeavingRef = useRef(false);
+  const busyRef = useRef(false);
+  const timersRef = useRef([]);
+
+  useEffect(() => {
+    activeDoorIdRef.current = activeDoorId;
+  }, [activeDoorId]);
+
+  const clearTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }, []);
+
+  // Track mobile breakpoint (< 768px) for vertical-scroll horizontal door track
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // Mobile vertical scroll drives horizontal sliding of the 4 doors from the right
+  useEffect(() => {
+    if (!isMobile) {
+      if (rowRef.current) rowRef.current.style.transform = '';
+      return undefined;
+    }
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const sec = sectionRef.current;
+      const row = rowRef.current;
+      if (!sec || !row || activeDoorIdRef.current || busyRef.current) return;
+
+      const rect = sec.getBoundingClientRect();
+      const maxScroll = Math.max(1, rect.height - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / maxScroll));
+
+      const maxShift = Math.max(0, row.scrollWidth - window.innerWidth);
+      row.style.transform = `translate3d(${-(progress * maxShift).toFixed(2)}px, 0, 0)`;
+
+      const nextIdx = Math.min(
+        DOMAIN_DOORS.length - 1,
+        Math.max(0, Math.round(progress * (DOMAIN_DOORS.length - 1)))
+      );
+      setMobileIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [isMobile]);
+
+  const scrollToMobileDoor = (idx) => {
+    const sec = sectionRef.current;
+    if (!sec) return;
+    const rect = sec.getBoundingClientRect();
+    const secTop = window.scrollY + rect.top;
+    const maxScroll = Math.max(1, rect.height - window.innerHeight);
+    const targetY = secTop + (idx / (DOMAIN_DOORS.length - 1)) * maxScroll;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  };
+
+  // Initialize one spring per door leaf (never swings outward: Math.max(0, o))
+  useEffect(() => {
+    springsRef.current = DOMAIN_DOORS.map((_, idx) =>
+      createSpring(120, 14, (o) => {
+        const leaf = doorLeafRefs.current[idx];
+        const unit = unitRefs.current[idx];
+        const clamped = Math.max(0, o);
+        if (leaf) {
+          leaf.style.transform = `rotateY(${clamped * DOOR_ANGLE_OPEN}deg)`;
+        }
+        if (unit) {
+          unit.style.setProperty('--o', clamped.toFixed(4));
+        }
+      })
+    );
+
+    return () => {
+      clearTimers();
+      cancelAnimationFrame(walkRafRef.current);
+      springsRef.current.forEach((s) => s?.destroy());
+      springsRef.current = [];
+    };
+  }, [clearTimers]);
 
   // Sound synthesis on hover/click: Authentic tactile wooden brass latch chime
   const playLatchSound = (freq = 440) => {
@@ -186,134 +345,242 @@ export const Domains = ({ activeDoorId = null }) => {
     }
   };
 
-  // Enter the door: camera zooms through the open doorway into the clothesline room
-  const handleDoorClick = (domain, idx) => {
-    if (isZooming || activeRoomDomain) return;
+  // Exact Rishi Thakor walk-through zoom: scales the wall around the dark gap beside the open door
+  const through = useCallback(
+    (idx, domain) => {
+      const sec = sectionRef.current;
+      const unit = unitRefs.current[idx];
+      if (!sec || !unit) {
+        navigate(DOOR_ROUTES[domain.id] || '/');
+        busyRef.current = false;
+        setIsZooming(false);
+        return;
+      }
 
-    playLatchSound();
-    setPressedDoor(domain.id);
-    setActiveDoor(domain.id);
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      const opening = unit.querySelector('.opening');
+      const door = unit.querySelector('.door');
+      if (!opening || !door) {
+        navigate(DOOR_ROUTES[domain.id] || '/');
+        busyRef.current = false;
+        setIsZooming(false);
+        return;
+      }
+
+      const r = opening.getBoundingClientRect();
+      const dr = door.getBoundingClientRect();
+      const gapL = Math.min(Math.max(dr.right, r.left), r.right - 6);
+      const gw = Math.max(r.right - gapL, 10);
+      const gh = r.height;
+      const cx = (gapL + r.right) / 2;
+      const cy = r.top + gh * 0.5;
+
+      const sr = sec.getBoundingClientRect();
+      const origin = `${cx - sr.left}px ${cy - sr.top}px`;
+      sec.style.transformOrigin = origin;
+      lastOriginRef.current = origin;
+      sec.classList.add('lift', 'through');
+
+      const tx = window.innerWidth / 2 - cx;
+      const ty = window.innerHeight / 2 - cy;
+      const sEnd = Math.min(60, Math.max(window.innerWidth / gw, window.innerHeight / gh) * 1.15);
+      const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const zoomOf = (e) => Math.exp(Math.log(sEnd) * e);
+
+      const t0 = performance.now();
+      const D = reduced ? 1 : 1200;
+      let handed = false;
+
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / D);
+        const e = ease(p);
+        const sc = zoomOf(e);
+        const f = Math.min(1, e * 1.6);
+        const transform = `translate(${tx * f}px, ${ty * f}px) scale(${sc})`;
+        sec.style.transform = transform;
+        lastTransformRef.current = transform;
+
+        if (!handed && (sc >= sEnd / 1.15 || p >= 1)) {
+          handed = true;
+          navigate(DOOR_ROUTES[domain.id] || '/');
+          setIsZooming(false);
+          return;
+        }
+
+        if (p < 1) {
+          walkRafRef.current = requestAnimationFrame(step);
+        }
+      };
+
+      walkRafRef.current = requestAnimationFrame(step);
+    },
+    [navigate]
+  );
+
+  // Enter the door: 1) depress brass handle -> 2) swing inward via spring -> 3) walk through dark gap
+  const handleDoorClick = (domain, idx, force = false) => {
+    if (!force && (busyRef.current || activeDoorIdRef.current)) return;
+
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    busyRef.current = true;
+    playLatchSound(380);
     setIsZooming(true);
     setHoveredIndex(null);
     setCursorPos({ x: 0, y: 0, active: false });
-    setLastClickedIdx(idx);
+    lastClickedIdxRef.current = idx;
 
-    setTimeout(() => {
-      setPressedDoor(null);
-    }, 280);
+    // Close all other doors immediately
+    springsRef.current.forEach((s, k) => {
+      if (k !== idx) s?.set(0);
+    });
 
-    // Get the opening rect of the clicked door
-    const unit = unitRefs.current[idx];
-    const opening = unit?.querySelector('.opening') || unit;
-    if (opening) {
-      const r = opening.getBoundingClientRect();
-      
-      // Step 1: Initialize aperture right over the door's opening
-      setApertureStyle({
-        position: 'fixed',
-        top: `${r.top}px`,
-        left: `${r.left}px`,
-        width: `${r.width}px`,
-        height: `${r.height}px`,
-        borderRadius: `${r.width * 0.5}px ${r.width * 0.5}px 0 0`,
-        background: domain.doorDark || '#0d0c0b',
-        zIndex: 90,
-        opacity: 0.9,
-        pointerEvents: 'none',
-        transition: 'none'
-      });
+    // Step 1: Depress handle lever (-32deg)
+    setPressedDoor(domain.id);
+    timersRef.current.push(
+      window.setTimeout(() => setPressedDoor(null), 380)
+    );
 
-      // Step 2: Next frame, expand aperture smoothly to fill the screen
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setApertureStyle({
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100vw',
-            height: '100vh',
-            borderRadius: 0,
-            background: domain.doorDark || '#0d0c0b',
-            zIndex: 90,
-            opacity: 1,
-            pointerEvents: 'auto',
-            transition: 'all 0.52s cubic-bezier(0.5, 0, 0.75, 1)'
-          });
-        });
-      });
-    }
+    // Step 2: Swing door inward to 70deg using spring physics (170ms delay)
+    timersRef.current.push(
+      window.setTimeout(() => {
+        springsRef.current[idx]?.set(1);
+      }, reduced ? 0 : 170)
+    );
 
-    // Step 3: Reveal the room behind the door by navigating to its route
-    setTimeout(() => {
-      navigate(DOOR_ROUTES[domain.id] || '/');
-      setApertureStyle(null);
-      setIsZooming(false);
-    }, 550);
+    // Step 3: Walk through the open dark gap beside the door (720ms)
+    timersRef.current.push(
+      window.setTimeout(() => {
+        through(idx, domain);
+      }, reduced ? 0 : 720)
+    );
   };
 
-  // Leave the room: smoothly back out through the doorway or navigate to another section route
+  // Sync door state when navigating via Browser Back/Forward, Close button, or door-to-door switch
+  useEffect(() => {
+    const prev = prevActiveDoorIdRef.current;
+    prevActiveDoorIdRef.current = activeDoorId;
+
+    if (prev && !activeDoorId) {
+      // Returned to /doors, /, /story, or /contact via Back button, Close, or door switch
+      if (isLeavingRef.current) return;
+      isLeavingRef.current = true;
+      cancelAnimationFrame(walkRafRef.current);
+      clearTimers();
+
+      const sec = sectionRef.current;
+      const idx = lastClickedIdxRef.current;
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+      const finish = () => {
+        if (sec) {
+          sec.style.transform = '';
+          sec.style.transformOrigin = '';
+          sec.classList.remove('through', 'lift');
+        }
+        lastTransformRef.current = '';
+        lastOriginRef.current = '';
+        // Swing the door smoothly shut with spring physics
+        if (idx !== null && springsRef.current[idx]) {
+          springsRef.current[idx].set(0);
+        } else {
+          springsRef.current.forEach((s) => s?.set(0));
+        }
+        busyRef.current = false;
+        isLeavingRef.current = false;
+        setIsZooming(false);
+
+        const nextAction = afterLeaveRef.current;
+        if (nextAction) {
+          afterLeaveRef.current = null;
+          timersRef.current.push(window.setTimeout(nextAction, reduced ? 0 : 420));
+        }
+      };
+
+      if (!sec || !lastTransformRef.current) {
+        queueMicrotask(finish);
+        return;
+      }
+
+      // Restore exact zoomed-in state & origin + open door leaf before reversing out
+      const from = lastTransformRef.current;
+      sec.style.transformOrigin = lastOriginRef.current || '50% 50%';
+      sec.style.transform = from;
+      sec.classList.add('lift', 'through');
+      if (idx !== null && springsRef.current[idx]) {
+        springsRef.current[idx].snap(1);
+      }
+
+      const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)\s*scale\(([\d.]+)\)/.exec(from) || [0, 0, 0, 1];
+      const X = Number(m[1]);
+      const Y = Number(m[2]);
+      const S = Math.max(1, Number(m[3]));
+      const t0 = performance.now();
+      const D = reduced ? 1 : 900;
+      const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / D);
+        const e = easeOut(p);
+        const sc = Math.exp(Math.log(S) * (1 - e));
+        sec.style.transform = `translate(${X * (1 - e)}px, ${Y * (1 - e)}px) scale(${sc})`;
+
+        if (p < 1) {
+          walkRafRef.current = requestAnimationFrame(step);
+        } else {
+          finish();
+        }
+      };
+
+      walkRafRef.current = requestAnimationFrame(step);
+    } else if (!prev && activeDoorId) {
+      // Entered via click handoff or direct URL / Forward button — keep wall clean
+      const sec = sectionRef.current;
+      const idx = DOMAIN_DOORS.findIndex((d) => d.id === activeDoorId);
+      if (idx >= 0) lastClickedIdxRef.current = idx;
+      if (sec) {
+        sec.style.transform = '';
+        sec.style.transformOrigin = '';
+        sec.classList.remove('through', 'lift');
+      }
+      busyRef.current = false;
+      isLeavingRef.current = false;
+      queueMicrotask(() => setIsZooming(false));
+    }
+  }, [activeDoorId, clearTimers]);
+
+  // Leave the room: close room -> reverse zoom-out -> spring door shut (handled cleanly by useEffect)
   const handleCloseRoom = (targetPath = '/doors') => {
     const nextPath = typeof targetPath === 'string' ? targetPath : '/doors';
     navigate(nextPath);
-
     if (nextPath !== '/doors') {
-      setApertureStyle(null);
-      setActiveDoor(null);
-      return;
+      afterLeaveRef.current = null;
     }
+  };
 
-    // If we have the door rect, shrink back into the door
-    const unit = lastClickedIdx !== null ? unitRefs.current[lastClickedIdx] : null;
-    const opening = unit?.querySelector('.opening') || unit;
+  // Switch door-to-door like Rishi Thakor: close current door -> back out -> automatically open target door
+  const handleSwitchDoor = (targetDoorId) => {
+    if (targetDoorId === activeDoorId) return;
+    const targetIdx = DOMAIN_DOORS.findIndex((d) => d.id === targetDoorId);
+    const targetDomain = DOMAIN_DOORS[targetIdx];
+    if (targetIdx < 0 || !targetDomain) return;
 
-    if (opening) {
-      const r = opening.getBoundingClientRect();
-      setApertureStyle({
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        borderRadius: 0,
-        background: '#0d0c0b',
-        zIndex: 90,
-        opacity: 1,
-        pointerEvents: 'auto',
-        transition: 'none'
-      });
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setApertureStyle({
-            position: 'fixed',
-            top: `${r.top}px`,
-            left: `${r.left}px`,
-            width: `${r.width}px`,
-            height: `${r.height}px`,
-            borderRadius: `${r.width * 0.5}px ${r.width * 0.5}px 0 0`,
-            background: '#0d0c0b',
-            zIndex: 90,
-            opacity: 0,
-            pointerEvents: 'none',
-            transition: 'all 0.45s cubic-bezier(0.16, 1, 0.3, 1)'
-          });
-        });
-      });
-    }
-
-    setTimeout(() => {
-      setApertureStyle(null);
-      setActiveDoor(null);
-    }, 460);
+    afterLeaveRef.current = () => {
+      handleDoorClick(targetDomain, targetIdx, true);
+    };
+    navigate('/doors');
   };
 
   const hoveredDomain = hoveredIndex !== null ? DOMAIN_DOORS[hoveredIndex] : null;
 
-  // Pointer hover effects over doors
+  // Pointer hover effects over doors (spring cracks hovered door inward 8.5deg)
   const handlePointerEnter = (idx, e) => {
-    if (activeRoomDomain || isZooming) return;
+    if (activeRoomDomain || busyRef.current) return;
     setHoveredIndex(idx);
     playLatchSound(520);
+
+    springsRef.current.forEach((s, k) => {
+      s?.set(k === idx ? DOOR_ANGLE_PEEK : 0);
+    });
 
     const wall = wallRef.current;
     if (!wall) return;
@@ -349,7 +616,7 @@ export const Domains = ({ activeDoorId = null }) => {
   };
 
   const handlePointerMove = (e) => {
-    if (activeRoomDomain || isZooming) return;
+    if (activeRoomDomain || busyRef.current) return;
     setCursorPos((prev) => ({
       ...prev,
       x: e.clientX,
@@ -359,25 +626,67 @@ export const Domains = ({ activeDoorId = null }) => {
   };
 
   const handlePointerLeave = () => {
+    if (busyRef.current) return;
     setHoveredIndex(null);
     setCursorPos((prev) => ({ ...prev, active: false }));
+    springsRef.current.forEach((s) => s?.set(0));
   };
 
-  return (
-    <section 
-      id="skills" 
-      ref={sectionRef}
-      className={`doors-section ${hoveredIndex !== null ? 'focus' : ''}`}
-    >
-      {/* Centered White Display Headline */}
+  const mobileDomain = DOMAIN_DOORS[mobileIdx] || DOMAIN_DOORS[0];
+
+  const renderDoorsWall = () => (
+    <>
+      {/* Centered / Left-Aligned Display Headline */}
       <h2 className="doors-paint-title">
         Magic happens behind the doors
       </h2>
 
-      {/* Floating Pill Badge that follows pointer over doors */}
+      {/* Mobile Active Door Info + 4-Dot Progress Indicator (matches Rishi Thakor mobile) */}
+      {isMobile && (
+        <div className="px-5 pt-2 pb-3 border-t border-black/8 dark:border-white/8 mx-5 !px-0">
+          <div key={mobileDomain.id} className="animate-in fade-in duration-200">
+            <h3 className="text-[1.45rem] font-bold tracking-tight leading-tight">
+              {mobileDomain.headline}
+            </h3>
+            <p className="mt-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase opacity-60">
+              {mobileDomain.subhead}
+            </p>
+            <ul className="mt-3 space-y-1.5">
+              {mobileDomain.bullets.map((bullet, bIdx) => (
+                <li key={bIdx} className="flex items-center gap-2.5 text-[13px] opacity-85">
+                  <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-black/70 text-white dark:bg-white/85 dark:text-black">
+                    <Check className="w-2.5 h-2.5 stroke-[3]" />
+                  </span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-4 flex items-center gap-1.5" role="tablist" aria-label="Select door">
+            {DOMAIN_DOORS.map((d, i) => (
+              <button
+                key={d.id}
+                type="button"
+                role="tab"
+                aria-selected={i === mobileIdx}
+                aria-label={`Show ${d.headline}`}
+                onClick={() => scrollToMobileDoor(i)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  i === mobileIdx
+                    ? 'w-6 bg-current opacity-90'
+                    : 'w-1.5 bg-current opacity-25'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Floating Pill Badge that follows pointer over doors (desktop only) */}
       <div
         id="doorCursor"
-        className={`door-cursor ${cursorPos.active && !isZooming && !activeRoomDomain ? 'on' : ''}`}
+        className={`door-cursor ${!isMobile && cursorPos.active && !isZooming && !activeRoomDomain ? 'on' : ''}`}
         style={{
           transform: `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0) translate(-50%, -50%)`
         }}
@@ -388,21 +697,17 @@ export const Domains = ({ activeDoorId = null }) => {
 
       {/* The Doors Wall Container */}
       <div ref={wallRef} className="doors__wall">
-        {/* The 4 Architectural Doors Row: Skills, Certifications, Projects, Achievements */}
-        <ul className="doors__row list-none p-0">
+        {/* The 4 Architectural Doors Row */}
+        <ul ref={rowRef} className={`doors__row list-none p-0 ${isMobile ? 'doors-mobile-row' : ''}`}>
           {DOMAIN_DOORS.map((doorConfig, idx) => {
             const isHovered = hoveredIndex === idx;
-            const isOpen = activeDoor === doorConfig.id;
             const isPressed = pressedDoor === doorConfig.id;
-
-            // Subtle 8.5deg crack open INWARD on hover; 70deg swing into room on click
-            const angle = isOpen ? 70 : isHovered ? 8.5 : 0;
 
             return (
               <li
                 key={doorConfig.id}
                 ref={(el) => (unitRefs.current[idx] = el)}
-                className={`doors__unit ${isHovered ? 'on' : ''}`}
+                className={`doors__unit ${isHovered ? 'on' : ''} ${isPressed ? 'press' : ''}`}
                 onPointerEnter={(e) => handlePointerEnter(idx, e)}
                 onPointerMove={handlePointerMove}
                 onPointerLeave={handlePointerLeave}
@@ -429,12 +734,12 @@ export const Domains = ({ activeDoorId = null }) => {
                       style={{ backgroundColor: doorConfig.doorDark }}
                     ></span>
 
-                    {/* Solid Opaque 3D Swinging Door Leaf (Opens INWARD with positive rotateY) */}
+                    {/* Solid Opaque 3D Swinging Door Leaf (Spring-driven inward rotateY) */}
                     <span
+                      ref={(el) => (doorLeafRefs.current[idx] = el)}
                       className="door"
                       style={{
-                        backgroundColor: doorConfig.doorColor,
-                        transform: `rotateY(${angle}deg)`
+                        backgroundColor: doorConfig.doorColor
                       }}
                     >
                       {/* Vertical Fluted Wood Ribs Panelling */}
@@ -468,8 +773,8 @@ export const Domains = ({ activeDoorId = null }) => {
           })}
         </ul>
 
-        {/* Theatrical Wall Description Card (.dinfo) in Vacated Wall Space */}
-        {hoveredDomain && (
+        {/* Theatrical Wall Description Card (.dinfo) in Vacated Wall Space (desktop only) */}
+        {!isMobile && hoveredDomain && (
           <div
             ref={dinfoRef}
             className={`dinfo ${hoveredIndex !== null ? 'on' : ''}`}
@@ -491,20 +796,29 @@ export const Domains = ({ activeDoorId = null }) => {
 
       {/* Perspective 3D Wooden Floor Directly Below the Doors & Baseboard */}
       <div className="doors__floor" aria-hidden="true" />
+    </>
+  );
 
-      {/* Cinematic Walk-Through Aperture Overlay */}
-      {apertureStyle && (
-        <div 
-          style={apertureStyle}
-          aria-hidden="true" 
-        />
+  return (
+    <section
+      id="skills"
+      ref={sectionRef}
+      className={`doors-section ${!isMobile && hoveredIndex !== null ? 'focus' : ''} ${
+        isMobile ? 'doors-section--mobile-track' : ''
+      }`}
+    >
+      {isMobile ? (
+        <div className="doors-mobile-sticky">{renderDoorsWall()}</div>
+      ) : (
+        renderDoorsWall()
       )}
 
-      {/* The Clothesline / Hanging Posters Room Behind the Door (Portalled to document.body) */}
+      {/* The Room Behind the Door (Portalled to document.body) */}
       <DoorRoom
         domain={activeRoomDomain}
         isOpen={!!activeRoomDomain}
         onClose={handleCloseRoom}
+        onSwitchDoor={handleSwitchDoor}
       />
     </section>
   );

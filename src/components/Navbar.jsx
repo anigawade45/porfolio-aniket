@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Download, Menu, X } from 'lucide-react';
-import resumePdf from '../assets/Aniket_Resume.pdf';
+import resumePdf from '../assets/profile/Aniket_Gawade_Resume.pdf';
 
 const NAV_LINKS = [
   { name: 'Home', to: '/' },

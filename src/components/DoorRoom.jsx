@@ -1,27 +1,37 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Github, ShieldCheck, Linkedin, Code2, Terminal, Trophy, Instagram, Mail, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Github, ShieldCheck, Mail, MessageCircle } from 'lucide-react';
 import ScrollStack, { ScrollStackItem } from './ScrollStack';
 import Folder from './Folder';
 import LiquidDrag from './LiquidDrag';
+import BounceCards from './BounceCards';
 import { DOOR_ROUTES } from '../lib/routes';
 
-import algoVisionImg from '../assets/AlgoVision.png';
-import autoDirectorImg from '../assets/AudirectorAI.png';
-import auditImg from '../assets/Audit.png';
-import edemyLmsImg from '../assets/EdemyLMS.png';
-import repoGeniusImg from '../assets/RepoGenesis.png';
-import sensaiImg from '../assets/SensAi.png';
+import codechefLogo from '../assets/social/codechef.png';
+import codeforcesLogo from '../assets/social/codeforces.png';
+import codolioLogo from '../assets/social/codolio.png';
+import gfgLogo from '../assets/social/geeksforgeeks.jpeg';
+import leetcodeLogo from '../assets/social/leetcode.png';
+import githubLogo from '../assets/social/github.png';
+import linkedinLogo from '../assets/social/linkedin.png';
+import instagramLogo from '../assets/social/instagram.jpeg';
 
-import internshipCertImg from '../assets/Internship certificate.jpg';
-import mernCertPdf from '../assets/MERN_Stack-certificate.pdf';
-import dsaCertPdf from '../assets/certificate-sigma-40-dsa-67f7d79f6183f55a0c0f6bc6.pdf';
-import sitCertPdf from '../assets/SIT_Lonavala.pdf';
-import dypcet100DaysImg from '../assets/cert-dypcet-100days.jpg';
-import wceHackathonImg from '../assets/cert-wce-hackathon-2026.jpg';
-import ciscoCyberImg from '../assets/cert-cisco-cybersecurity.jpg';
-import cppOneItImg from '../assets/cert-cpp-oneit.jpg';
+import algoVisionImg from '../assets/projects/AlgoVision.png';
+import autoDirectorImg from '../assets/projects/AutoDirectorAI.png';
+import auditImg from '../assets/projects/Audit.png';
+import edemyLmsImg from '../assets/projects/EdemyLMS.png';
+import repoGeniusImg from '../assets/projects/RepoGenius.png';
+import sensaiImg from '../assets/projects/SensAi.png';
+
+import internshipCertImg from '../assets/certificates/AI_Pathshalaa_Internship.jpg';
+import mernCertPdf from '../assets/certificates/ApnaCollege_MERN_Stack.pdf';
+import dsaCertPdf from '../assets/certificates/ApnaCollege_DSA_Sigma.pdf';
+import sitCertPdf from '../assets/certificates/SIT_Lonavala_Morpheus_2026.pdf';
+import dypcet100DaysImg from '../assets/certificates/DYPCET_100Days_Rank1_2026.jpg';
+import wceHackathonImg from '../assets/certificates/WCE_Hackathon_Finalist_2026.jpg';
+import ciscoCyberImg from '../assets/certificates/Cisco_Cybersecurity_2025.jpg';
+import cppOneItImg from '../assets/certificates/OneIT_CPP_2024.jpg';
 
 // Domain-specific technologies and exhibition content hanging on the clothesline
 const DOMAIN_TECHNOLOGIES = {
@@ -466,6 +476,56 @@ const DOMAIN_TECHNOLOGIES = {
     },
     items: [
       {
+        id: "social-codechef",
+        name: "CodeChef",
+        handle: "@anigawade45",
+        badge: "COMPETITIVE",
+        desc: "Rated competitive programming contests, speed optimization & problem sets.",
+        url: "https://www.codechef.com/users/anigawade45",
+        accent: "#D97706",
+        logo: codechefLogo
+      },
+      {
+        id: "social-codeforces",
+        name: "Codeforces",
+        handle: "@anigawade05",
+        badge: "CONTESTS",
+        desc: "Algorithmic rounds, rating climbs, greedy & math problem solving.",
+        url: "https://codeforces.com/profile/anigawade05",
+        accent: "#3B82F6",
+        logo: codeforcesLogo
+      },
+      {
+        id: "social-gfg",
+        name: "GeeksforGeeks",
+        handle: "@anigawl36a",
+        badge: "GFG PRACTICE",
+        desc: "Core CS fundamentals, algorithms, DBMS, OS & interview problem solving.",
+        url: "https://www.geeksforgeeks.org/profile/anigawl36a",
+        accent: "#22C55E",
+        logo: gfgLogo
+      },
+      {
+        id: "social-leetcode",
+        name: "LeetCode",
+        handle: "@anigawade05",
+        badge: "850+ SOLVED",
+        desc: "Daily DSA practice across Dynamic Programming, Graphs, Trees & contests.",
+        url: "https://leetcode.com/u/anigawade05/",
+        accent: "#F59E0B",
+        logo: leetcodeLogo
+      },
+      {
+        id: "social-codolio",
+        name: "Codolio",
+        handle: "@anigawade45",
+        badge: "CODING TRACKER",
+        desc: "Unified competitive programming dashboard, streaks & contest stats.",
+        url: "https://codolio.com/profile/anigawade45",
+        accent: "#F97316",
+        logo: codolioLogo
+      },
+      {
         id: "social-github",
         name: "GitHub",
         handle: "@anigawade45",
@@ -473,7 +533,7 @@ const DOMAIN_TECHNOLOGIES = {
         desc: "Open-source repositories, full-stack production apps, AI pipelines & commits.",
         url: "https://github.com/anigawade45",
         accent: "#E5E7EB",
-        icon: "github"
+        logo: githubLogo
       },
       {
         id: "social-linkedin",
@@ -483,37 +543,7 @@ const DOMAIN_TECHNOLOGIES = {
         desc: "Professional experience, internship updates, certifications & connections.",
         url: "https://www.linkedin.com/in/aniket-gawade-5095b52b2/",
         accent: "#38BDF8",
-        icon: "linkedin"
-      },
-      {
-        id: "social-leetcode",
-        name: "LeetCode",
-        handle: "@anigawade45",
-        badge: "850+ SOLVED",
-        desc: "Daily DSA practice across Dynamic Programming, Graphs, Trees & contests.",
-        url: "https://leetcode.com/u/anigawade45/",
-        accent: "#F59E0B",
-        icon: "leetcode"
-      },
-      {
-        id: "social-gfg",
-        name: "GeeksforGeeks",
-        handle: "@anigawade45",
-        badge: "GFG PRACTICE",
-        desc: "Core CS fundamentals, algorithms, DBMS, OS & interview problem solving.",
-        url: "https://www.geeksforgeeks.org/user/anigawade45/",
-        accent: "#22C55E",
-        icon: "gfg"
-      },
-      {
-        id: "social-codechef",
-        name: "CodeChef",
-        handle: "@anigawade45",
-        badge: "COMPETITIVE",
-        desc: "Rated competitive programming contests, speed optimization & problem sets.",
-        url: "https://www.codechef.com/users/anigawade45",
-        accent: "#D97706",
-        icon: "codechef"
+        logo: linkedinLogo
       },
       {
         id: "social-instagram",
@@ -523,27 +553,7 @@ const DOMAIN_TECHNOLOGIES = {
         desc: "Behind-the-scenes builds, campus life, hackathons & personal updates.",
         url: "https://www.instagram.com/ani_gawade_45/",
         accent: "#E879F9",
-        icon: "instagram"
-      },
-      {
-        id: "social-whatsapp",
-        name: "WhatsApp",
-        handle: "+91 8830837435",
-        badge: "DIRECT CHAT",
-        desc: "Quickest way to reach me for collaborations, projects & hiring.",
-        url: "https://wa.me/918830837435",
-        accent: "#10B981",
-        icon: "whatsapp"
-      },
-      {
-        id: "social-email",
-        name: "Email",
-        handle: "anigawade05@gmail.com",
-        badge: "REPLIES < 5 HRS",
-        desc: "Best for internship/full-time opportunities, freelance briefs & inquiries.",
-        url: "mailto:anigawade05@gmail.com",
-        accent: "#60A5FA",
-        icon: "email"
+        logo: instagramLogo
       }
     ]
   }
@@ -815,7 +825,7 @@ const LayerRow = ({ layer, layerIndex, items, iconMap, isFocused, onToggleFocus 
   );
 };
 
-const DoorRoom = ({ domain, isOpen, onClose }) => {
+const DoorRoom = ({ domain, isOpen, onClose, onSwitchDoor }) => {
   const navigate = useNavigate();
   const containerRef = useRef(null);
 
@@ -826,12 +836,14 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
   // Skill category filter state for Door 01 ("All", "Frontend", "Backend & DB", "AI & GenAI", "Core CS")
   const [skillFilter, setSkillFilter] = useState('All');
   const [selectedProjectIdx, setSelectedProjectIdx] = useState(0);
+  const [hoveredSocialIdx, setHoveredSocialIdx] = useState(-1);
 
   if (domain?.id !== prevDomainProp) {
     setPrevDomainProp(domain?.id);
     setSelectedDomainId(null);
     setSkillFilter('All');
     setSelectedProjectIdx(0);
+    setHoveredSocialIdx(-1);
   }
 
   const activeDomainId = selectedDomainId || domain?.id || "01";
@@ -863,8 +875,13 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
 
   const domainData = DOMAIN_TECHNOLOGIES[activeDomainId] || DOMAIN_TECHNOLOGIES["01"];
 
-  // Switch domain from top nav and keep the URL synced
+  // Switch domain from top nav: close current door, back out, and automatically open the next door
   const handleSwitchDomain = (newId) => {
+    if (newId === activeDomainId) return;
+    if (onSwitchDoor) {
+      onSwitchDoor(newId);
+      return;
+    }
     setSelectedDomainId(newId);
     setSkillFilter('All');
     setSelectedProjectIdx(0);
@@ -1403,82 +1420,141 @@ const DoorRoom = ({ domain, isOpen, onClose }) => {
             </div>
           </div>
         );
-      })() : (
-        <div className="flex-1 min-h-0 w-full relative overflow-y-auto overflow-x-hidden px-4 sm:px-8 lg:px-16 flex items-center justify-center py-3">
-          <div className="w-full max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {domainData.items.map((social) => {
-              const IconComp =
-                social.icon === 'github'
-                  ? Github
-                  : social.icon === 'linkedin'
-                  ? Linkedin
-                  : social.icon === 'leetcode'
-                  ? Code2
-                  : social.icon === 'gfg'
-                  ? Terminal
-                  : social.icon === 'codechef'
-                  ? Trophy
-                  : social.icon === 'instagram'
-                  ? Instagram
-                  : social.icon === 'whatsapp'
-                  ? MessageCircle
-                  : Mail;
+      })() : (() => {
+        const socials = domainData.items;
+        const activeIdx = hoveredSocialIdx >= 0 ? hoveredSocialIdx : 3;
+        const activeSocial = socials[activeIdx] || socials[0];
+        const cardImages = socials.map((s) => ({ src: s.logo, alt: s.name }));
 
-              return (
-                <a
-                  key={social.id}
-                  href={social.url}
-                  target={social.url.startsWith('mailto:') ? undefined : '_blank'}
-                  rel={social.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                  className="group relative rounded-2xl p-5 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all duration-300 flex flex-col justify-between gap-4 hover:-translate-y-1.5 overflow-hidden"
-                  style={{
-                    boxShadow: '0 14px 32px -12px rgba(0, 0, 0, 0.7)'
-                  }}
-                >
-                  <div
-                    className="absolute top-0 left-0 right-0 h-[2px] opacity-60 group-hover:opacity-100 transition-opacity"
+        return (
+          <div className="flex-1 min-h-0 w-full relative overflow-y-auto overflow-x-hidden px-4 sm:px-8 lg:px-16 flex flex-col items-center justify-center gap-6 py-4">
+            {/* Ambient radial glow matching active profile */}
+            <div
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[320px] rounded-full blur-[120px] transition-colors duration-500"
+              style={{ background: `${activeSocial.accent}24` }}
+              aria-hidden="true"
+            />
+
+            {/* Mobile Compact 4-Column Logo Grid (All 8 Social Profiles) */}
+            <div className="relative z-10 grid grid-cols-4 gap-2.5 w-full max-w-sm sm:hidden">
+              {socials.map((s, idx) => {
+                const isSelected = activeIdx === idx;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setHoveredSocialIdx(idx)}
+                    aria-label={s.name}
+                    className={`aspect-square rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-md transition-transform active:scale-95 ${
+                      isSelected ? 'ring-2 ring-amber-400 scale-105' : 'opacity-90'
+                    }`}
+                  >
+                    <img
+                      src={s.logo}
+                      alt={s.name}
+                      className="w-full h-full object-contain"
+                      draggable={false}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Desktop Bounce Cards Fan of All 8 Social Logos */}
+            <div className="relative z-10 hidden sm:flex w-full items-center justify-center overflow-x-auto lg:overflow-visible py-2">
+              <BounceCards
+                images={cardImages}
+                containerWidth={1020}
+                containerHeight={280}
+                cardSize={152}
+                spread={108}
+                rotation={9}
+                arc={18}
+                pushDistance={54}
+                hoverScale={1.12}
+                bounciness={0.58}
+                animationDelay={0.18}
+                animationStagger={0.055}
+                borderWidth={6}
+                borderColor="#ffffff"
+                radius={26}
+                shadow
+                enableHover
+                onCardHover={setHoveredSocialIdx}
+                onCardClick={(idx) => {
+                  const target = socials[idx];
+                  if (target?.url) window.open(target.url, '_blank', 'noopener,noreferrer');
+                }}
+              />
+            </div>
+
+            {/* Active Profile Info & Action Pill */}
+            <div
+              key={activeSocial.id}
+              className="relative z-10 w-full max-w-2xl rounded-2xl px-5 py-4 border border-white/12 bg-white/[0.04] backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in duration-200"
+              style={{ borderColor: `${activeSocial.accent}45` }}
+            >
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-wider uppercase"
                     style={{
-                      background: `linear-gradient(90deg, transparent, ${social.accent}, transparent)`
+                      background: `${activeSocial.accent}22`,
+                      color: activeSocial.accent,
+                      border: `1px solid ${activeSocial.accent}45`
                     }}
-                  />
+                  >
+                    {activeSocial.badge}
+                  </span>
+                  <span className="font-mono text-[11px] text-white/55">
+                    {activeSocial.handle}
+                  </span>
+                </div>
+                <h3 className="text-lg font-black text-white tracking-tight mt-1">
+                  {activeSocial.name}
+                </h3>
+                <p className="text-xs text-white/70 leading-relaxed mt-0.5">
+                  {activeSocial.desc}
+                </p>
+              </div>
 
-                  <div className="flex items-start justify-between gap-2">
-                    <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
-                      style={{
-                        background: `${social.accent}18`,
-                        border: `1px solid ${social.accent}40`,
-                        color: social.accent
-                      }}
-                    >
-                      <IconComp className="w-5 h-5" />
-                    </div>
-                    <ExternalLink className="w-4 h-4 text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                  </div>
+              <a
+                href={activeSocial.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-mono font-bold transition-transform hover:scale-105 whitespace-nowrap shrink-0"
+                style={{
+                  background: activeSocial.accent,
+                  color: '#0d0c0b'
+                }}
+              >
+                <span>Open Profile</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
 
-                  <div>
-                    <span
-                      className="font-mono text-[9.5px] font-bold tracking-widest uppercase"
-                      style={{ color: social.accent }}
-                    >
-                      {social.badge}
-                    </span>
-                    <h3 className="text-lg font-black text-white tracking-tight mt-0.5">
-                      {social.name}
-                    </h3>
-                    <p className="font-mono text-[11px] text-white/60 truncate mt-0.5">
-                      {social.handle}
-                    </p>
-                    <p className="text-xs text-white/70 leading-relaxed mt-2 line-clamp-2">
-                      {social.desc}
-                    </p>
-                  </div>
-                </a>
-              );
-            })}
+            {/* Quick Direct Contact Links */}
+            <div className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono">
+              <a
+                href="mailto:anigawade05@gmail.com"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/12 bg-white/[0.04] hover:bg-white/[0.1] text-white/80 hover:text-white transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-amber-400" />
+                <span>anigawade05@gmail.com</span>
+              </a>
+              <a
+                href="https://wa.me/918830837435"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/12 bg-white/[0.04] hover:bg-white/[0.1] text-white/80 hover:text-white transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                <span>+91 8830837435</span>
+              </a>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* 4. Bottom Controls Footer Bar */}
       <footer className="door-w-foot">
